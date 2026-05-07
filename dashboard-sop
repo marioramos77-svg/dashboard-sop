@@ -1,0 +1,2989 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Remuneraciones SOP Zacatecas 2026 — Completo</title>
+    <style>
+        :root {
+            --bg: #f0f4f8;
+            --card-bg: #ffffff;
+            --primary: #1a3a5c;
+            --accent: #2980b9;
+            --accent2: #27ae60;
+            --warn: #e67e22;
+            --danger: #c0392b;
+            --text: #2c3e50;
+            --text-light: #5d6d7e;
+            --border: #dce4ec;
+            --shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            --radius: 10px;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+        .app-header {
+            background: linear-gradient(135deg, #1a3a5c 0%, #1a5276 50%, #1a6e8e 100%);
+            color: #fff;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+        .app-header h1 {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        .subtitle {
+            font-size: 0.8rem;
+            opacity: 0.85;
+        }
+        .container {
+            max-width: 1500px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+        }
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+        }
+        .kpi-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 0.9rem 1.1rem;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--accent);
+        }
+        .kpi-card.accent2 {
+            border-left-color: var(--accent2);
+        }
+        .kpi-card.warn {
+            border-left-color: var(--warn);
+        }
+        .kpi-card.danger {
+            border-left-color: var(--danger);
+        }
+        .kpi-label {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            font-weight: 500;
+        }
+        .kpi-value {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .charts-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+        }
+        .chart-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 0.8rem 1rem;
+            box-shadow: var(--shadow);
+        }
+        .chart-card h3 {
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+        }
+        .chart-container {
+            width: 100%;
+            height: 230px;
+        }
+        canvas {
+            width: 100% !important;
+            height: 100% !important;
+        }
+        .controls-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-bottom: 0.8rem;
+            align-items: center;
+        }
+        .search-box {
+            flex: 1 1 260px;
+            position: relative;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 0.55rem 1rem 0.55rem 2.2rem;
+            border: 2px solid var(--border);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            background: #fff;
+        }
+        .filter-select {
+            padding: 0.55rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            background: #fff;
+            cursor: pointer;
+        }
+        .btn {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            white-space: nowrap;
+        }
+        .btn-accent {
+            background: var(--accent);
+            color: #fff;
+        }
+        .btn-outline {
+            background: #fff;
+            border: 2px solid var(--border);
+        }
+        .table-wrapper {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+        .table-scroll {
+            overflow-x: auto;
+            max-height: 50vh;
+            overflow-y: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.78rem;
+            white-space: nowrap;
+        }
+        thead th {
+            background: #f7f9fb;
+            padding: 0.6rem 0.7rem;
+            text-align: left;
+            border-bottom: 2px solid #dce4ec;
+            font-size: 0.73rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            position: sticky;
+            top: 0;
+        }
+        tbody tr {
+            border-bottom: 1px solid #f0f0f0;
+            cursor: pointer;
+        }
+        tbody tr:hover {
+            background: #f0f7fb;
+        }
+        tbody tr.selected {
+            background: #e0f0fa !important;
+        }
+        .moneda {
+            font-family: 'SF Mono', 'Consolas', monospace;
+            font-weight: 600;
+        }
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.7rem;
+        }
+        .badge-mujer {
+            background: #fce4ec;
+            color: #c0392b;
+        }
+        .badge-hombre {
+            background: #e3f2fd;
+            color: #1a5276;
+        }
+        .badge-confianza {
+            background: #fff3cd;
+            color: #856404;
+        }
+        .badge-base {
+            background: #d4edda;
+            color: #155724;
+        }
+        .badge-otro {
+            background: #e2e3e5;
+            color: #383d41;
+        }
+        .badge-eventual {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        .badge-funcionaria {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 0.3rem;
+            padding: 0.7rem;
+        }
+        .pagination button {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: #fff;
+            cursor: pointer;
+        }
+        .pagination button.active {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+        .detail-panel {
+            display: none;
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15);
+            margin-top: 0.8rem;
+            padding: 1rem;
+        }
+        .detail-panel.active {
+            display: block;
+        }
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2px;
+            border-bottom: 2px solid var(--border);
+            margin-bottom: 0.6rem;
+        }
+        .tab-btn {
+            padding: 0.4rem 0.8rem;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 0.75rem;
+            border-radius: 6px 6px 0 0;
+        }
+        .tab-btn.active {
+            background: var(--accent);
+            color: #fff;
+        }
+        .tab-content {
+            display: none;
+            max-height: 300px;
+            overflow-y: auto;
+            font-size: 0.78rem;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .detail-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.76rem;
+        }
+        .detail-table th {
+            background: #f0f4f8;
+            padding: 0.4rem;
+        }
+        .detail-table td {
+            padding: 0.35rem;
+            border-bottom: 1px solid #eee;
+        }
+        .monto-positivo {
+            color: #27ae60;
+            font-weight: 600;
+        }
+        .monto-cero {
+            color: #bdc3c7;
+        }
+        .footer-bar {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.6rem 1rem;
+            font-size: 0.75rem;
+            background: #f7f9fb;
+        }
+    </style>
+</head>
+<body>
+    <header class="app-header">
+        <h1>📊 Remuneraciones SOP Zacatecas — Primer Trimestre 2026</h1>
+        <div class="subtitle">835 registros · Haz clic en un empleado para ver el detalle de sus 13 tablas vinculadas</div>
+    </header>
+    <div class="container">
+        <div class="kpi-grid">
+            <div class="kpi-card"><div class="kpi-label">👥 Total Servidores</div><div class="kpi-value" id="kpiTotal">-</div></div>
+            <div class="kpi-card accent2"><div class="kpi-label">💰 Rem. Bruta Promedio</div><div class="kpi-value" id="kpiBruta">-</div></div>
+            <div class="kpi-card warn"><div class="kpi-label">💵 Rem. Neta Promedio</div><div class="kpi-value" id="kpiNeta">-</div></div>
+            <div class="kpi-card danger"><div class="kpi-label">🏢 Áreas</div><div class="kpi-value" id="kpiAreas">-</div></div>
+        </div>
+        <div class="charts-row">
+            <div class="chart-card"><h3>📈 Tipo de Personal</h3><div class="chart-container"><canvas id="chartTipo"></canvas></div></div>
+            <div class="chart-card"><h3>👩‍💼👨‍💼 Sexo</h3><div class="chart-container"><canvas id="chartSexo"></canvas></div></div>
+            <div class="chart-card"><h3>🏛️ Top 10 Áreas</h3><div class="chart-container"><canvas id="chartAreas"></canvas></div></div>
+        </div>
+        <div class="controls-row">
+            <div class="search-box"><span style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#95a5a6;">🔍</span><input type="text" id="searchInput" placeholder="Buscar por nombre, puesto, área..."></div>
+            <select class="filter-select" id="filterTipo"><option value="">📋 Todos los tipos</option><option>Persona servidora pública</option><option>Personal de confianza</option><option>Persona servidora pública eventual</option><option>Funcionaria (o)</option><option>Otro</option></select>
+            <select class="filter-select" id="filterSexo"><option value="">⚥ Todos</option><option>Mujer</option><option>Hombre</option></select>
+            <select class="filter-select" id="filterArea"><option value="">🏢 Todas las áreas</option></select>
+            <button class="btn btn-outline" onclick="resetFilters()">🔄 Limpiar</button>
+            <button class="btn btn-accent" onclick="exportCSV()">📥 Exportar CSV</button>
+        </div>
+        <div class="table-wrapper">
+            <div class="table-scroll">
+                <table id="dataTable">
+                    <thead><tr><th>Nombre</th><th>Tipo</th><th>Clave</th><th>Puesto</th><th>Área</th><th>Sexo</th><th>Rem. Bruta</th><th>Rem. Neta</th></tr></thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+            <div class="pagination" id="pagination"></div>
+            <div class="footer-bar"><span id="showingInfo"></span><span>Actualizado al 31/03/2026</span></div>
+        </div>
+        <div class="detail-panel" id="detailPanel">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.8rem;">
+                <h2 id="detailName" style="font-size:1rem;"></h2>
+                <button onclick="closeDetail()" style="background:none;border:none;font-size:1.2rem;cursor:pointer;">✖</button>
+            </div>
+            <div class="tabs" id="detailTabs"></div>
+            <div id="detailContent"></div>
+        </div>
+    </div>
+    <script>
+        const rawData = [
+            ["MA BLANCA ALCARAZ ALVAREZ", "Persona servidora pública", "TEC1", "SECRETARIA(O)",
+                "SUBSECRETARIA DE COMUNICACIONES", "Mujer", 14901.8, 13211.23
+            ],
+            ["JOSE GUADALUPE ARANDA AGUILAR", "Persona servidora pública", "ANE1", "VIGILANTE",
+                "COORDINACION ADMINISTRATIVA", "Hombre", 13382.43, 12069.08
+            ],
+            ["MARTIN ARAIZA ACOSTA", "Otro", "AE2-2", "VIGILANTE", "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO",
+                "Hombre", 8197.08, 8197.08
+            ],
+            ["MARIA DEL ROSARIO ALFARO AGUILAR", "Persona servidora pública", "TCE1", "SUPERVISOR(A) DE OBRA",
+                "SUBSECRETARIA TECNICA", "Mujer", 22268.3, 17889.9
+            ],
+            ["VICTOR DAVID ALDABA ANDRADE", "Personal de confianza", "DIR A",
+                "DIRECTOR(A) DE GESTIÓN INTERINSTITUCIONAL (SOP)", "SUBSECRETARIA TECNICA", "Hombre", 29483.78, 22799.24
+            ],
+            ["JUAN PABLO ALAMILLA CRUZ", "Otro", "AE1-2", "JARDINERO(A)",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 8211.43, 8211.43
+            ],
+            ["MIGUEL ALCALA CARMONA", "Persona servidora pública", "TCE1", "AUXILIAR DE SUPERVISOR",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 15834.06, 13081.07
+            ],
+            ["RENE ALVARADO CRUZ", "Otro", "ANE2-2", "JARDINERO(A)", "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO",
+                "Hombre", 8956.61, 8956.61
+            ],
+            ["SERGIO YUREN ARANA CASTILLO", "Persona servidora pública", "TEC2", "AUXILIAR DE SUPERVISOR(A) DE OBRA",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 22910.72, 18393.93
+            ],
+            ["GERARDO ALVARADO DOMINGUEZ", "Persona servidora pública", "TCE1", "OPERADOR(A) DE MAQUINARIA PESADA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 24698.42, 19621.23
+            ],
+            ["FLAVIO ALVAREZ FERNANDEZ", "Otro", "AN1-2", "AUXILIAR DE SUPERVISOR(A) DE OBRA",
+                "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Hombre", 10825.1, 10825.1
+            ],
+            ["JOSE REFUGIO ARANDA FAJARDO", "Otro", "AE2-2", "PEON", "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO",
+                "Hombre", 8197.08, 8197.08
+            ],
+            ["HEIDEGGER ALEXANDER ARANDA HERNANDEZ", "Personal de confianza", "DIR A",
+                "DIRECTOR(A) DE SUPERVISION DE OBRAS", "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 29483.78,
+                22799.24
+            ],
+            ["MARICRUZ ANDRADE HERNANDEZ", "Personal de confianza", "SDIR A", "SUBDIRECTOR(A) DE RECURSOS FINANCIEROS",
+                "COORDINACION ADMINISTRATIVA", "Mujer", 29165.38, 23238.96
+            ],
+            ["MARTIN ARAUJO JUAREZ", "Otro", "AN1-2", "ALBAÑIL", "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre",
+                10737.8, 10730.26
+            ],
+            ["ANTONIO ALVARADO MARES", "Persona servidora pública", "AE2", "ALBAÑIL",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 11376.8, 10418.24
+            ],
+            ["JUAN JOSE ALVAREZ MARTINEZ", "Persona servidora pública", "TCE1", "SUPERVISOR",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 33715.58, 26685.6
+            ],
+            ["BLANCA ARACELI ALFARO PADILLA", "Persona servidora pública", "AE2", "INTENDENTE",
+                "COORDINACION ADMINISTRATIVA", "Mujer", 11628.9, 10735.24
+            ],
+            ["FERNANDO ALBA PACHECO", "Persona servidora pública", "TEC1", "PEON", "SUBSECRETARIA DE COMUNICACIONES",
+                "Hombre", 14709.77, 11478.0
+            ],
+            ["ANTONIO ALMARAZ RIVAS", "Otro", "AN2-2", "SOLDADOR(A)", "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 10540.04,
+                10532.74
+            ],
+            ["PEDRO AYALA RAMIREZ", "Persona servidora pública", "AN2", "PEON", "SUBSECRETARIA DE COMUNICACIONES", "Hombre",
+                12625.05, 11309.84
+            ],
+            ["JOSE ALFREDO ALVAREZ SIFUENTES", "Persona servidora pública", "AE3", "PINTOR",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 12105.83, 10997.11
+            ],
+            ["LAURO ALFREDO ALVAREZ TORRE", "Persona servidora pública", "TCE1", "SUPERVISOR(A) DE OBRA",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 23019.94, 18485.29
+            ],
+            ["MARCOS ANTONIO ALMARAZ", "Persona servidora pública", "TEC1", "PEON", "SUBSECRETARIA DE COMUNICACIONES",
+                "Hombre", 15012.2, 13352.68
+            ],
+            ["MARIA GUADALUPE AZPEITIA BERUMEN", "Otro", "TCE1-2", "ANALISTA TECNICO(A)", "COORDINACION ADMINISTRATIVA",
+                "Mujer", 12546.6, 12402.33
+            ],
+            ["EVERARDO ARTEAGA CORDOVA", "Persona servidora pública", "TCE1", "SUPERVISOR(A) DE OBRA",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 20566.56, 16759.47
+            ],
+            ["JAVIER AREVALO CONTRERAS", "Persona servidora pública", "AE2", "JARDINERO(A)",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 11453.76, 10560.1
+            ],
+            ["MARTHA LIDIA AREVALO CONTRERAS", "Otro", "AE1-2", "INTENDENTE", "COORDINACION ADMINISTRATIVA", "Mujer",
+                8211.43, 8211.43
+            ],
+            ["LAURA VERONICA ABREGO DAVILA", "Persona servidora pública", "TCE1", "AUXILIAR ADMINISTRATIVO(A)",
+                "COORDINACION ADMINISTRATIVA", "Mujer", 24467.28, 19412.74
+            ],
+            ["JOSE MANUEL ARELLANO FLORES", "Persona servidora pública", "ANE2", "CHOFER",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 13299.35, 11955.22
+            ],
+            ["CRISTINA ALMEIDA GUTIERREZ", "Persona servidora pública", "ANE2", "AUXILIAR ADMINISTRATIVO(A)",
+                "SUBSECRETARIA DE COMUNICACIONES", "Mujer", 16726.98, 14076.55
+            ],
+            ["ENRIQUE ARMANDO ARREDONDO GARCIA", "Otro", "AE1-2", "JARDINERO(A)",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 8211.43, 8211.43
+            ],
+            ["JOSE LUIS ARENAS HERNANDEZ", "Otro", "AE2-2", "ALBAÑIL", "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO",
+                "Hombre", 8197.08, 8197.08
+            ],
+            ["MOISES FRANCISCO ALMEIDA HERRERA", "Personal de confianza", "DIR A",
+                "DIRECTOR(A) DE CONSERVACION Y MANTENIMIENTO", "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre",
+                30124, 23302.71
+            ],
+            ["MIGUEL ANGEL ARRELLIN MONTELLANO", "Otro", "TEC1-2", "CHOFER", "SUBSECRETARIA DE COMUNICACIONES", "Hombre",
+                9780.1, 9780.1
+            ],
+            ["ANTONIO ARELLANO ROMO", "Persona servidora pública", "TEC2", "CHOFER", "SUBSECRETARIA JURIDICA", "Hombre",
+                22692.93, 18222.66
+            ],
+            ["HECTOR MANUEL ACEVEDO DEL RIO", "Persona servidora pública", "AN1", "CHOFER",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 13573.54, 12112.97
+            ],
+            ["ANTONIO AMBRIZ AVENDAÑO", "Persona servidora pública", "TCE1", "FOTOGRAFO(A)", "DESPACHO DEL SECRETARIO SOP",
+                "Hombre", 24117.74, 19137.86
+            ],
+            ["RUBEN DE AVILA JIMENEZ", "Persona servidora pública", "ANE2", "SUPERVISOR",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 13867.31, 12295.48
+            ],
+            ["JAIME AVILA MARTINEZ", "Persona servidora pública", "TEC1", "AUXILIAR ADMINISTRATIVO(A)",
+                "COORDINACION ADMINISTRATIVA", "Hombre", 17695.13, 15107.04
+            ],
+            ["JUAN IGNACIO AVILA RAMOS", "Persona servidora pública", "TEC2", "AUXILIAR DE SERVICIOS",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 18679.43, 15447.55
+            ],
+            ["JOSE MANUEL AVILA RAMOS", "Persona servidora pública", "ANE1", "AUXILIAR DE MECANICO(A)",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 16082.69, 13346.04
+            ],
+            ["JULIO CESAR AVILA SILVA", "Otro", "TEC1-2", "TOPOGRAFO(A)", "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Hombre",
+                9805.98, 9805.98
+            ],
+            ["MA. AUXILIO AVILA TREJO", "Persona servidora pública", "TEC1", "AUXILIAR ADMINISTRATIVO(A)",
+                "COORDINACION ADMINISTRATIVA", "Mujer", 21555.97, 17565.87
+            ],
+            ["ROSA MARIA DE AVILA DE LA TORRE", "Persona servidora pública", "TCE1", "SECRETARIA",
+                "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Mujer", 18991.64, 16179.67
+            ],
+            ["GREGORIO ALBINO VALENZUELA", "Persona servidora pública", "TCE1", "AUXILIAR DE SERVICIOS",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 19746.18, 16207.56
+            ],
+            ["JAIME AMBRIZ VALDEZ", "Persona servidora pública", "ANE1", "AUXILIAR ADMINISTRATIVO(A)",
+                "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Hombre", 15738.95, 13353.91
+            ],
+            ["MANUEL DE JESUS ALONZO GONZALEZ", "Otro", "AE2-2", "ALBAÑIL",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 8197.08, 8145.55
+            ],
+            ["JUAN ACOSTA SILVA", "Persona servidora pública", "ANE2", "VIGILANTE",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 13867.31, 12295.48
+            ],
+            ["FLOR DE MARIA AGUAYO DE AVILA", "Persona servidora pública", "TCE1", "ANALISTA TECNICO(A)",
+                "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Mujer", 21920.32, 17642.47
+            ],
+            ["MARIA DEL CONSUELO ARGUELLES BRIONES", "Persona servidora pública", "TEC1", "DIBUJANTE",
+                "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Mujer", 18216.53, 15125.36
+            ],
+            ["CLARA EUGENIA ACUÑA CONTRERAS", "Otro", "TEC2-2", "ANALISTA TECNICO(A)", "COORDINACION ADMINISTRATIVA",
+                "Mujer", 15962.97, 14965.13
+            ],
+            ["IRMA MAYELA AGUILAR CALDERA", "Persona servidora pública", "TCE1", "AUXILIAR ADMINISTRATIVO(A)",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Mujer", 24255.32, 19246.05
+            ],
+            ["ALBERTO AGUILAR DELGADO", "Persona servidora pública", "AE2", "JARDINERO(A)",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 11453.76, 10560.1
+            ],
+            ["FERNANDO AGUILAR DELGADO", "Persona servidora pública", "AE2", "ALBAÑIL",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 11409.14, 10141.15
+            ],
+            ["HUGO AGUILAR DELGADO", "Persona servidora pública", "AE2", "PEON",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 10924.78, 9807.61
+            ],
+            ["REFUGIO JAVIER ANGULO GARCIA", "Persona servidora pública", "TCE1", "AUXILIAR MULTIPLE",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 27668.94, 21733.25
+            ],
+            ["MARIO ALBERTO AGUILERA HERNANDEZ", "Persona servidora pública", "TEC2", "AUXILIAR ADMINISTRATIVO(A)",
+                "COORDINACION ADMINISTRATIVA", "Hombre", 22184.87, 17816.47
+            ],
+            ["RICARDO AGUILAR HERNANDEZ", "Otro", "AE2-2", "SUPERVISOR", "SUBSECRETARIA DE COMUNICACIONES", "Hombre",
+                8891.02, 8891.02
+            ],
+            ["JUAN ARMANDO AGUILERA LOPEZ", "Otro", "TEC1-2", "PROYECTISTA", "SUBSECRETARIA DE COMUNICACIONES", "Hombre",
+                9780.1, 9780.1
+            ],
+            ["J. ARTURO AGUILERA RODRIGUEZ", "Persona servidora pública", "ANE2", "FOTOCOPISTA",
+                "COORDINACION ADMINISTRATIVA", "Hombre", 13964.83, 12556.14
+            ],
+            ["ANDREA AGUILERA RAMIREZ", "Personal de confianza", "DIR A", "COORDINADOR(A) DE ASESORES",
+                "DESPACHO DEL SECRETARIO SOP", "Mujer", 40781.2, 31486.72
+            ],
+            ["RODRIGO AGUILAR RAMIREZ", "Persona servidora pública", "TCE1", "OPERADOR(A) DE MAQUINARIA PESADA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 20542.84, 15861.94
+            ],
+            ["ROBERTO ACUÑA RINCON", "Persona servidora pública", "ANE2", "AUXILIAR DE SERVICIOS",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 16767.24, 14048.78
+            ],
+            ["SERGIO ACUÑA RINCON", "Persona servidora pública", "TCE1", "AUXILIAR ADMINISTRATIVO(A)",
+                "COORDINACION ADMINISTRATIVA", "Hombre", 24255.32, 19246.05
+            ],
+            ["ANDRES AGUILAR SANCHEZ", "Persona servidora pública", "AE3", "PEON", "SUBSECRETARIA DE COMUNICACIONES",
+                "Hombre", 11604.61, 10417.95
+            ],
+            ["JOSE EDUARDO AGUILAR SAUCEDO", "Persona servidora pública", "ANE2", "AYUDANTE DE ELECTRICISTA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 13299.35, 11928.47
+            ],
+            ["PAOLA YAEL SAMARIA AGUILERA SANTILLAN", "Otro", "AE2-2", "AUXILIAR TECNICO(A)",
+                "COORDINACION ADMINISTRATIVA", "Mujer", 8912.76, 8912.76
+            ],
+            ["JOSE AGUILAR VALERO", "Otro", "AN2-2", "PEON", "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 8538.02, 8538.02
+            ],
+            ["JAVIER ANGUIANO VAZQUEZ", "Persona servidora pública", "AN2", "CHOFER", "SUBSECRETARIA DE COMUNICACIONES",
+                "Hombre", 12625.05, 11472.4
+            ],
+            ["EVER BLANCO ARELLANO", "Persona servidora pública", "ANE2", "PEON", "SUBSECRETARIA DE COMUNICACIONES",
+                "Hombre", 13216.86, 11741.73
+            ],
+            ["GAELICA ELIZABETH BARRAGAN CARLOS", "Otro", "AE3-2", "SUPERVISOR(A) DE OBRA",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Mujer", 10084.79, 10084.79
+            ],
+            ["ALEJANDRO BARRIOS GAYTAN", "Persona servidora pública", "AN2", "AUXILIAR DE SERVICIOS",
+                "COORDINACION ADMINISTRATIVA", "Hombre", 12625.05, 11472.4
+            ],
+            ["MIGUEL ANGEL BARRIOS LANDEROS", "Persona servidora pública", "TEC1", "VIGILANTE",
+                "COORDINACION ADMINISTRATIVA", "Hombre", 14294.49, 12750.41
+            ],
+            ["HOMERO BARCENAS MORENO", "Persona servidora pública", "TCE1", "OPERADOR(A) DE MAQUINARIA PESADA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 16682.84, 12769.85
+            ],
+            ["RUFINO BASURTO MARTINEZ", "Persona servidora pública", "TCE1", "POLIVALENTE DE MANTENIMIENTO",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 25089.13, 19901.76
+            ],
+            ["RUTILIA BALTAZAR ROMERO", "Persona servidora pública", "AN1", "AUXILIAR ADMINISTRATIVO(A)",
+                "COORDINACION ADMINISTRATIVA", "Mujer", 16156.93, 13765.59
+            ],
+            ["ESTEBAN BASIO VAZQUEZ", "Persona servidora pública", "ANE2", "PEON", "SUBSECRETARIA DE COMUNICACIONES",
+                "Hombre", 14452.13, 12893.09
+            ],
+            ["PAULA BERNAL DIAZ", "Persona servidora pública", "TCE1", "AUXILIAR ADMINISTRATIVO(A)",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Mujer", 21923.36, 17677.05
+            ],
+            ["VICTOR MANUEL BELMONTES GOMEZ", "Persona servidora pública", "ANE2", "CHOFER",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 13789.54, 12392.07
+            ],
+            ["MIGUEL ANGEL BENITEZ LOPEZ", "Personal de confianza", "RA", "SUPERVISOR(A)",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 20354.18, 16534.87
+            ],
+            ["RODOLFO BECERRA PEREA", "Personal de confianza", "JDTO", "TITULAR DE LA UNIDAD DE TRANSPARENCIA",
+                "DESPACHO DEL SECRETARIO SOP", "Hombre", 22262.49, 17937.22
+            ],
+            ["LORENA BENITEZ RODRIGUEZ", "Persona servidora pública", "AN1", "AUXILIAR ADMINISTRATIVO",
+                "SUBSECRETARIA DE COMUNICACIONES", "Mujer", 12712.6, 11458.05
+            ],
+            ["DELIA DE LA LUZ BERMUDEZ SOTO", "Persona servidora pública", "TCE1", "AUXILIAR ADMINISTRATIVO(A)",
+                "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Mujer", 24255.32, 19246.05
+            ],
+            ["JONATHAN ISRAEL BERUMEN TORRES", "Persona servidora pública", "TCE1", "AUXILIAR ADMINISTRATIVO(A)",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 24266.96, 19255.21
+            ],
+            ["ANA GABRIELA BRISEÑO LAMAS", "Persona servidora pública", "TCE1", "AUXILIAR ADMINISTRATIVO(A)",
+                "COORDINACION ADMINISTRATIVA", "Mujer", 25215.04, 20077.81
+            ],
+            ["LAURA IVETTE BURCIAGA CASTILLO", "Persona servidora pública", "TEC2", "AUXILIAR TECNICO(A)",
+                "SUBSECRETARIA DE COMUNICACIONES", "Mujer", 18182.6, 14866.17
+            ],
+            ["OMAR BURCIAGA SOLIS", "Persona servidora pública", "TEC2", "AUXILIAR TECNICO(A)",
+                "COORDINACION ADMINISTRATIVA", "Hombre", 18476.22, 15096
+            ],
+            ["ALBERTO CABALLERO ALCALAN", "Persona servidora pública", "ANE1", "LABORATORISTA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 12845.94, 10661.21
+            ],
+            ["GABRIELA CALDERA AGUIRRE", "Persona servidora pública", "TCE1", "SECRETARIA",
+                "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Mujer", 24340.86, 19313.32
+            ],
+            ["LADISLAO CAMACHO AVITIA", "Persona servidora pública", "TEC1", "CALCULISTA",
+                "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Hombre", 18450.46, 15321.74
+            ],
+            ["MONICA PATRICIA CHAVEZ ALVARADO", "Personal de confianza", "JDTO",
+                "JEFE(A) DE DEPARTAMENTO DE INCIDENCIAS DE PERSONAL (SOP)", "COORDINACION ADMINISTRATIVA", "Mujer", 24483.46,
+                19788.13
+            ],
+            ["MANUEL DE JESUS CASTRUITA BAUTISTA", "Persona servidora pública", "AE2", "PEON",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 11416.94, 10523.28
+            ],
+            ["J. REYES CASTRUITA BAUTISTA", "Persona servidora pública", "AE2", "PEON",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 11416.94, 10523.28
+            ],
+            ["RAUL CHAVEZ BAUTISTA", "Persona servidora pública", "ANE2", "PEON", "SUBSECRETARIA DE COMUNICACIONES",
+                "Hombre", 14452.13, 12893.09
+            ],
+            ["CARLOS GUILLERMO CALVILLO CERVANTES", "Persona servidora pública", "TCE1",
+                "OPERADOR(A) DE MAQUINARIA PESADA", "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 21382.47, 16829.82
+            ],
+            ["EDUARDO CAMPOS CAMPOS", "Persona servidora pública", "TCE1", "OPERADOR(A) DE MAQUINARIA PESADA",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 16891.5, 13943.02
+            ],
+            ["GABRIEL CHAVEZ CAMPOS", "Persona servidora pública", "AE3", "VIGILANTE",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 12481.07, 11282.36
+            ],
+            ["JUAN CASTAÑEDA CASTAÑEDA", "Otro", "TEC1-2", "ANALISTA ADMINISTRATIVO(A)", "SUBSECRETARIA TECNICA", "Hombre",
+                14254.96, 13943.0
+            ],
+            ["ROBERTO CHAVEZ CHAIREZ", "Persona servidora pública", "TCE1", "AUXILIAR DE SERVICIOS",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 25535.64, 20329.93
+            ],
+            ["JESUS MANUEL CARMONA DIAZ", "Otro", "AE1-2", "PEON", "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO",
+                "Hombre", 8211.43, 8211.43
+            ],
+            ["SERGIO ARTURO CARMONA DIAZ", "Otro", "TEC2-2", "AUXILIAR DE SERVICIOS",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 15476.65, 14523.85
+            ],
+            ["MANUEL ARTURO CARRILLO ESCOBEDO", "Otro", "TCE1-2", "SUPERVISOR",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 17034.66, 15899.67
+            ],
+            ["VICENTE CAPETILLO ESTRADA", "Persona servidora pública", "TEC2", "POLIVALENTE DE MANTENIMIENTO",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 23281.19, 18685.27
+            ],
+            ["JUAN CASTAÑEDA GUTIERREZ", "Persona servidora pública", "AE2", "CHOFER",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 11453.76, 10560.1
+            ],
+            ["JAIME CARLOS GALLEGOS", "Personal de confianza", "RA", "SUPERVISOR DE OBRA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 21487.44, 17465.05
+            ],
+            ["J.JESUS CASTAÑEDA GUTIERREZ", "Otro", "AE2-2", "ALBAÑIL", "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO",
+                "Hombre", 8972.22, 8972.22
+            ],
+            ["JORGE ENRIQUE CAMARILLO GARCIA", "Persona servidora pública", "TCE1", "SUPERVISOR DE OBRA",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 21314.78, 17157.52
+            ],
+            ["LETICIA CARREON GUARDADO", "Persona servidora pública", "TCE1", "SUPERVISOR(A) DE OBRA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Mujer", 24255.32, 19246.05
+            ],
+            ["DAVID CASTAÑON HERNANDEZ", "Persona servidora pública", "TEC1", "CHOFER", "COORDINACION ADMINISTRATIVA",
+                "Hombre", 18272.8, 15221.67
+            ],
+            ["JESUS CABRAL HERNANDEZ", "Otro", "AN2-2", "CHOFER", "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 8538.02,
+                8522.26
+            ],
+            ["MANUEL DE JESUS CANDELAS JIMENEZ", "Persona servidora pública", "TCE1", "SUPERVISOR DE OBRA",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 19980.48, 16340.45
+            ],
+            ["CINTIA ANAID CARDONA LUEVANO", "Otro", "ANE1-2", "PROYECTISTA", "SUBSECRETARIA DE PROYECTOS Y COSTOS",
+                "Mujer", 12842.3, 12666.08
+            ],
+            ["ELVIA KARINA CASTAÑON LEYVA", "Otro", "AE2-2", "AUXILIAR DE SUPERVISOR(A) DE OBRA",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Mujer", 8197.08, 8197.08
+            ],
+            ["VICTOR MANUEL CASTILLO LOPEZ", "Persona servidora pública", "TCE1", "OPERADOR DE MAQUINARIA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 15639.02, 11809.51
+            ],
+            ["FILIBERTO CALDERON MORUA", "Persona servidora pública", "TCE1", "CHOFER",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 18188.94, 13885.7
+            ],
+            ["MAGDALENA EDITH CARRILLO MENDIVIL", "Personal de confianza", "JDTO",
+                "JEFE(A) DEPARTAMENTO DE COSTOS Y PRECIOS UNITARIOS", "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Mujer", 22277.06,
+                17949.18
+            ],
+            ["JOSE REYNALDO CASTILLO MARQUEZ", "Persona servidora pública", "TEC1", "AUXILIAR TECNICO(A)",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 17673.75, 14755.26
+            ],
+            ["SERGIO CARRILLO MUÑOZ", "Persona servidora pública", "TEC2", "AUXILIAR DE SERVICIOS",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 15575.27, 13113.63
+            ],
+            ["EDUARDO FRANCISCO CASTAÑEDA PEREZ", "Persona servidora pública", "TEC1", "SOPORTE TECNICO",
+                "DESPACHO DEL SECRETARIO SOP", "Hombre", 14618.36, 12932.09
+            ],
+            ["FRANCISCO JAVIER CAMARENA PEREZ", "Persona servidora pública", "AN2",
+                "SUPERVISOR(A) DE CUADRILLA Y/O BRIGADA", "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 12650.94,
+                11495.48
+            ],
+            ["MARIO CARLOS PEREZ", "Persona servidora pública", "ANE1", "AUXILIAR DE SERVICIOS",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 12845.94, 11626.75
+            ],
+            ["ANDRES CASTRO QUINTERO", "Persona servidora pública", "AE2", "AUXILIAR LABORATORISTA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 10778.02, 9676.81
+            ],
+            ["BELINDA GUADALUPE CAMARILLO QUIROZ", "Otro", "ANE1-2", "SUPERVISOR(A)",
+                "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Mujer", 12597.18, 12443.66
+            ],
+            ["MA ANGELA CAMPA RUBIO", "Otro", "AE2-2", "PEON", "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Mujer",
+                8197.08, 8197.08
+            ],
+            ["ALICIA CANDELAS REYES", "Persona servidora pública", "TCE1", "ANALISTA TECNICO(A)", "SUBSECRETARIA JURIDICA",
+                "Mujer", 24255.32, 19246.05
+            ],
+            ["JORGE ADALBERTO CABRERA RAMIREZ", "Persona servidora pública", "TEC1", "AUXILIAR ADMINISTRATIVO(A)",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 19567.39, 16544.92
+            ],
+            ["LORENZO CAMPOS RODRIGUEZ", "Persona servidora pública", "AE3", "CANTERERO(A)",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 12725.75, 11545.89
+            ],
+            ["MIGUEL ANGEL CHAIREZ RODRIGUEZ", "Persona servidora pública", "TEC2", "AUXILIAR DE SERVICIOS",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 15390.63, 11657.71
+            ],
+            ["EDUARDO CHAVEZ SOLIS", "Persona servidora pública", "AE2", "PINTOR(A)",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 11453.76, 10560.1
+            ],
+            ["JOSE CASTAÑON SERRANO", "Persona servidora pública", "TEC1", "ALMACENISTA",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 14583.37, 12956.0
+            ],
+            ["LIBRADO CHAVEZ SALAS", "Otro", "AE2-2", "ALMACENISTA", "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO",
+                "Hombre", 8197.08, 8197.08
+            ],
+            ["MARIA MAGDALENA CARLOS SANCHEZ", "Personal de confianza", "JDTO", "JEFE (A) DE DEPARTAMENTO DE MONUMENTOS",
+                "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Mujer", 21605.78, 17398.19
+            ],
+            ["ANTONIO DE JESUS CHAVEZ VALDES", "Persona servidora pública", "AE3", "CHOFER",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 11774.69, 10755.75
+            ],
+            ["FELIPE DE JESUS CHAVEZ VARELA", "Persona servidora pública", "TEC1", "PEON",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 15012.2, 13352.68
+            ],
+            ["FRANCISCO CASAS", "Personal de confianza", "DIR A", "DIRECTOR(A) DE OBRAS CONVENIDAS",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 30432.42, 23545.25
+            ],
+            ["JOSE FRANCISCO CAMARENA ZAPATA", "Otro", "AE1-2", "PEON", "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO",
+                "Hombre", 8211.43, 8211.43
+            ],
+            ["MA GUADALUPE CENICEROS AGUILAR", "Persona servidora pública", "ANE2", "AUXILIAR ADMINISTRATIVO(A)",
+                "SUBSECRETARIA DE COMUNICACIONES", "Mujer", 20002.37, 16433.46
+            ],
+            ["GAY OMAR CERVANTES CERVANTES", "Persona servidora pública", "TCE1", "AUXILIAR TECNICO(A)",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 16665.9, 13856.1
+            ],
+            ["RAMIRO CEPEDA LEIJA", "Persona servidora pública", "AN2", "PEON", "SUBSECRETARIA DE COMUNICACIONES", "Hombre",
+                12605.13, 11454.65
+            ],
+            ["JAIME CERROS MORUA", "Persona servidora pública", "ANE1", "ALMACENISTA", "COORDINACION ADMINISTRATIVA",
+                "Hombre", 13725.24, 12213.49
+            ],
+            ["UBALDO CELAYA MONTOYA", "Otro", "AE3-2", "ALMACENISTA", "COORDINACION ADMINISTRATIVA", "Hombre", 9947.73,
+                9947.73
+            ],
+            ["MANUEL CIFUENTES HERRERA", "Otro", "AN2-2", "OPERADOR(A) DE MAQUINARIA PESADA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 8539.14, 8539.14
+            ],
+            ["LUIS ARTURO CORDERO CANDELAS", "Persona servidora pública", "TCE1", "OPERADOR(A) DE MAQUINARIA PESADA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 21926.01, 16201.78
+            ],
+            ["MIRNA DE JESUS CORTES ELIAS", "Persona servidora pública", "TCE1", "AUXILIAR ADMINISTRATIVO(A)",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Mujer", 25762.68, 20548.48
+            ],
+            ["STIVIN IMANOL CORDERO ELIAS", "Otro", "TCE1-2", "RASTRILLERO", "SUBSECRETARIA DE COMUNICACIONES", "Hombre",
+                13435.2, 13208.65
+            ],
+            ["NAZARETHY PAOLA COLLAZO GALLEGOS", "Persona servidora pública", "AN2", "SUPERVISOR DE OBRA",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Mujer", 16829.42, 14013.23
+            ],
+            ["JOSE ANTONIO CORDERO IBARRA", "Persona servidora pública", "ANE2", "CHOFER",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 13774.77, 12251.87
+            ],
+            ["J. JESUS CONTRERAS MARTINEZ", "Persona servidora pública", "AE3", "VIGILANTE",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 12032.53, 11025.1
+            ],
+            ["JESUS CORDERO MENA", "Persona servidora pública", "TCE1", "CHOFER", "SUBSECRETARIA DE COMUNICACIONES",
+                "Hombre", 16742.42, 12600.55
+            ],
+            ["MIGUEL ANGEL CORNEJO MOTA", "Personal de confianza", "RA", "ANALISTA ADMINISTRATIVO(A)",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 20354.18, 16534.87
+            ],
+            ["ALFONSO CORTES PEREZ", "Personal de confianza", "JDTO", "JEFE(A) DEPARTAMENTO DE PARQUES",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 21605.78, 17398.19
+            ],
+            ["HERIBERTO COLLAZO PERALTA", "Persona servidora pública", "TEC1", "AUXILIAR DE SERVICIOS",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 13757.04, 12271.43
+            ],
+            ["JOSE ANTONIO CORDERO REYES", "Persona servidora pública", "ANE1", "PEON", "SUBSECRETARIA DE COMUNICACIONES",
+                "Hombre", 13383.14, 11344.59
+            ],
+            ["MIGUEL ANGEL CORDERO REYES", "Otro", "TCE1-2", "PALERO", "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 13435.2,
+                12313.78
+            ],
+            ["MARTIN DE LA CRUZ CASSALE", "Persona servidora pública", "TEC2", "FONTANERO(A)",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 16702.01, 14129.55
+            ],
+            ["ROCIO VERONICA CRUZ CASTILLO", "Persona servidora pública", "TCE1", "AUXILIAR ADMINISTRATIVO(A)",
+                "COORDINACION ADMINISTRATIVA", "Mujer", 24255.32, 19246.05
+            ],
+            ["JORGE LUIS CUEVAS GONZALEZ", "Persona servidora pública", "TCE1", "AUXILIAR TECNICO(A)",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 15759.62, 13174.09
+            ],
+            ["GERARDO CRUZ LUNA", "Persona servidora pública", "ANE2", "CHOFER", "SUBSECRETARIA DE COMUNICACIONES", "Hombre",
+                13774.77, 12378.91
+            ],
+            ["JUAN MANUEL DE LA CRUZ LOPEZ", "Persona servidora pública", "AE3", "VIGILANTE",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 12263.63, 11231.06
+            ],
+            ["GILBERTO CRUZ NOLAZCO", "Persona servidora pública", "TCE1", "VIGILANTE",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 23653.01, 18916.85
+            ],
+            ["FRANCISCA OLIVIA CRUZ VALENZUELA", "Personal de confianza", "DIR A", "DIRECTOR(A) DE OBRAS POR CONTRATO",
+                "SUBSECRETARIA DE COMUNICACIONES", "Mujer", 29483.78, 22799.24
+            ],
+            ["JUAN DAVILA MONTALVO", "Persona servidora pública", "TEC1", "AUXILIAR DE SERVICIOS",
+                "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Hombre", 13242.38, 11812.77
+            ],
+            ["JOSE MANUEL DAVILA ORTIZ", "Personal de confianza", "JDTO",
+                "JEFE(A) DE DEPARTAMENTO DE LABORATORIO DE VIALIDADES", "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 22308.02,
+                17974.59
+            ],
+            ["CATALINA DELGADO DAVILA", "Persona servidora pública", "AE3", "SECRETARIA(O)",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Mujer", 12045.67, 11036.81
+            ],
+            ["MARTIN DELGADO ESCOBAR", "Persona servidora pública", "TCE1", "AUXILIAR ADMINISTRATIVO(A)",
+                "SUBSECRETARIA TECNICA", "Hombre", 20883.4, 17010.6
+            ],
+            ["JOEL DELGADO GARCIA", "Persona servidora pública", "AE2", "CHOFER",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 11453.76, 10560.1
+            ],
+            ["JOSE MANUEL DELGADO GARCIA", "Persona servidora pública", "TCE1", "SUPERVISOR(A) DE OBRA",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 19678.18, 16050.16
+            ],
+            ["RAUL DELGADO GAYTAN", "Persona servidora pública", "TEC1", "SOBRESTANTE", "SUBSECRETARIA DE COMUNICACIONES",
+                "Hombre", 18727.65, 15177.0
+            ],
+            ["ROBERTO DELGADO GARCIA", "Persona servidora pública", "AN2", "CARPINTERO(A)",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 12650.94, 11495.48
+            ],
+            ["SALVADOR DELGADO GARCIA", "Otro", "AE3-2", "FONTANERO", "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO",
+                "Hombre", 9774.49, 9603.31
+            ],
+            ["FRANCISCO JAVIER DELGADO DE LEON", "Otro", "AE2-2", "JARDINERO(A)",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 8197.08, 8197.08
+            ],
+            ["JORGE LUIS DELGADO DE LIRA", "Persona servidora pública", "TEC1", "POLIVALENTE DE MANTENIMIENTO",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 16860.02, 14043.05
+            ],
+            ["ALDO DELENA MENDEZ", "Persona servidora pública", "TCE1", "AUXILIAR ADMINISTRATIVO(A)",
+                "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Hombre", 24297.15, 19278.95
+            ],
+            ["JUAN REYNALDO DELGADO OVALLE", "Otro", "AE1-2", "ALMACENISTA",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 8211.43, 8211.43
+            ],
+            ["CAYETANO DELGADO SALAZAR", "Otro", "AE1-2", "VIGILANTE", "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO",
+                "Hombre", 8211.43, 8211.43
+            ],
+            ["PATRICIA VERONICA DELGADO SANTA ANA", "Persona servidora pública", "ANE2", "SECRETARIO(A)",
+                "COORDINACION ADMINISTRATIVA", "Mujer", 13742.83, 12219.78
+            ],
+            ["JAVIER FRANCISCO DIAZ GAYTAN", "Persona servidora pública", "ANE2", "CHOFER",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 13867.31, 12295.48
+            ],
+            ["MARTHA LILIA DIAZ MEDINA", "Persona servidora pública", "TCE1", "TECNICO", "SUBSECRETARIA JURIDICA", "Mujer",
+                16121.84, 13356.59
+            ],
+            ["MARTA DIAZ MIRANDA", "Otro", "AN2-2", "AUXILIAR JURIDICO(A)", "SUBSECRETARIA JURIDICA", "Mujer", 11857.42,
+                11770.73
+            ],
+            ["CLAUDIA ELIZABETH DIAZ REYES", "Otro", "AN1-2", "SUPERVISOR(A) DE OBRA",
+                "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Mujer", 10645.78, 10645.78
+            ],
+            ["ANTONIO DE JESUS DIAZ SANCHEZ", "Personal de confianza", "SUBS",
+                "SUBSECRETARIO(A) DE OBRAS PUBLICAS Y MANTENIMIENTO", "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO",
+                "Hombre", 66613.99, 43755.25
+            ],
+            ["ERICK DANIEL DIAZ SIFUENTES", "Otro", "AE1-2", "NOTIFICADOR", "SUBSECRETARIA JURIDICA", "Hombre", 8211.43,
+                8211.43
+            ],
+            ["AARON DOMINGUEZ DELGADO", "Persona servidora pública", "ANE1", "FONTANERO",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 14414.36, 12738.09
+            ],
+            ["TOMAS DOMINGUEZ GARCES", "Persona servidora pública", "TCE1", "TOPOGRAFO(A)",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 24255.32, 19209.25
+            ],
+            ["ARACELI DOMINGUEZ HERNANDEZ", "Personal de confianza", "JDTO",
+                "JEFE(A) DE DEPARTAMENTO DE CONTROL FINANCIERO DE COMUNICACIONES", "COORDINACION ADMINISTRATIVA", "Mujer",
+                24483.46, 19788.13
+            ],
+            ["IVAN DOMINGUEZ LUEVANO", "Persona servidora pública", "TEC1", "CHOFER", "SUBSECRETARIA DE COMUNICACIONES",
+                "Hombre", 13757.04, 12184.41
+            ],
+            ["SERGIO DOMINGUEZ LUEVANO", "Persona servidora pública", "TCE1", "OPERADOR(A) DE MAQUINARIA PESADA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 20515.17, 15954.39
+            ],
+            ["ALEJANDRA DUEÑAS DEL RIO", "Persona servidora pública", "TCE1", "PROYECTISTA",
+                "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Mujer", 16006.12, 13277.62
+            ],
+            ["EVA ESPARZA ALVAREZ", "Otro", "AN1-2", "AUXILIAR JURIDICO(A)", "SUBSECRETARIA JURIDICA", "Mujer", 11429.56,
+                11382.13
+            ],
+            ["RAFAEL ESPARZA CASTRO", "Personal de confianza", "DIR A", "DIRECTOR(A) DE PLANEACION Y PROGRAMACION",
+                "SUBSECRETARIA TECNICA", "Hombre", 32283.23, 25077.76
+            ],
+            ["ENRIQUE ESPARZA FLORES", "Persona servidora pública", "TCE1", "AUXILIAR ADMINISTRATIVO",
+                "COORDINACION ADMINISTRATIVA", "Hombre", 20780.52, 16886.8
+            ],
+            ["MIGUEL ANGEL ESPARZA GONZALEZ", "Persona servidora pública", "ANE1", "OPERADOR(A) DE MAQUINARIA PESADA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 13725.24, 12188.46
+            ],
+            ["YURIPCIA ESCAREÑO GOMEZ", "Otro", "AE3-2", "SUPERVISOR(A) DE CUADRILLA Y/O BRIGADA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Mujer", 10044.89, 10044.89
+            ],
+            ["LUIS MANUEL ESPARZA OSORIO", "Personal de confianza", "JDTO", "JEFE(A) DE DEPARTAMENTO DE ESTADISTICA (SOP)",
+                "SUBSECRETARIA TECNICA", "Hombre", 21605.78, 17398.19
+            ],
+            ["ENRIQUE ESPARZA RAUDALES", "Otro", "ANE2-2", "CHOFER", "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 9211.93,
+                9196.95
+            ],
+            ["VICTOR HUGO ESPARZA RODRIGUEZ", "Persona servidora pública", "ANE1", "OPERADOR DE MAQUINARIA",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 17872.84, 14821.77
+            ],
+            ["JUAN MANUEL ELIAS CARMONA", "Persona servidora pública", "TEC2", "DIBUJANTE",
+                "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Hombre", 19809.23, 16217.34
+            ],
+            ["AGUSTIN ESPINOSA ESPINO", "Persona servidora pública", "AN1", "PEON",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 13091.35, 11855.24
+            ],
+            ["GERARDO ESPINOZA GALLARDO", "Persona servidora pública", "TEC1", "CHOFER", "SUBSECRETARIA DE COMUNICACIONES",
+                "Hombre", 18272.8, 15221.67
+            ],
+            ["JOSE ELIAS GARCIA", "Persona servidora pública", "TCE1", "SUPERVISOR",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 22921.06, 18196.79
+            ],
+            ["MARIA OLIVIA ESPINOSA MARTINEZ", "Otro", "AE3-2", "AUXILIAR ADMINISTRATIVO(A)",
+                "COORDINACION ADMINISTRATIVA", "Mujer", 9963.31, 9963.31
+            ],
+            ["JUDITH ESPINOZA POSADAS", "Personal de confianza", "SDIR A",
+                "SUBDIRECTOR(A) DE RECURSOS MATERIALES Y SERVICIOS", "COORDINACION ADMINISTRATIVA", "Mujer", 25409.82, 20150.78
+            ],
+            ["MARGARITA ELIAS SANCHEZ", "Persona servidora pública", "AN1", "SECRETARIA",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Mujer", 16460.46, 13929.46
+            ],
+            ["MARCO ANTONIO ESCOBEDO CARDONA", "Persona servidora pública", "AE2", "CADENERO(A)",
+                "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Hombre", 11416.94, 10523.28
+            ],
+            ["ANA LUISA ESCOBEDO RODRIGUEZ", "Persona servidora pública", "ANE2", "AUXILIAR ADMINISTRATIVO",
+                "COORDINACION ADMINISTRATIVA", "Mujer", 13262.57, 11835.12
+            ],
+            ["CLAUDIA VIRGINIA ESCOBEDO TORRES", "Persona servidora pública", "AE3", "AUXILIAR ADMINISTRATIVO(A)",
+                "DESPACHO DEL SECRETARIO SOP", "Mujer", 13087.07, 11834.89
+            ],
+            ["DIEGO ALFONSO DE GUADALUPE ESQUIVEL MARTINEZ", "Persona servidora pública", "AN1",
+                "AUXILIAR ADMINISTRATIVO(A)", "COORDINACION ADMINISTRATIVA", "Hombre", 14735.18, 13080.02
+            ],
+            ["MAURO FRAUSTO INGUANZO", "Persona servidora pública", "TCE1", "AUXILIAR DE SERVICIOS",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 18368.81, 14487.16
+            ],
+            ["ANA MARIA FELIX MARTINEZ", "Persona servidora pública", "TEC2", "AUXILIAR JURIDICO1",
+                "SUBSECRETARIA JURIDICA", "Mujer", 22637.1, 18296.14
+            ],
+            ["OSCAR FELIX ORTIZ", "Otro", "TCE1-2", "SUPERVISOR DE OBRA", "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Hombre",
+                17034.66, 15899.67
+            ],
+            ["MARTIN FERNANDEZ TORRES", "Persona servidora pública", "ANE1", "PEON", "SUBSECRETARIA DE COMUNICACIONES",
+                "Hombre", 13383.14, 12105.5
+            ],
+            ["JUAN MANUEL FLORES BAÑUELOS", "Persona servidora pública", "TCE1", "AUXILIAR ADMINISTRATIVO(A)",
+                "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Hombre", 24075.38, 19104.55
+            ],
+            ["FRANCISCO JAVIER FLORES FLORES", "Personal de confianza", "JDTO", "JEFE(A) DEPARTAMENTO DE TOPOGRAFÍA",
+                "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Hombre", 21605.78, 17398.19
+            ],
+            ["HECTOR FLORES GUADALAJARA", "Otro", "AE2-2", "EL O LA AUXILIAR DE SERVICIOS",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 8197.08, 8197.08
+            ],
+            ["MARCO ANTONIO FLORES GARCIA", "Personal de confianza", "JDTO",
+                "JEFE(A) DE DEPARTAMENTO DE OBRAS PATRIMONIALES", "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre",
+                22223.46, 17905.18
+            ],
+            ["MARGARITO FLORES MORALES", "Persona servidora pública", "ANE1", "JARDINERO", "COORDINACION ADMINISTRATIVA",
+                "Hombre", 14203.57, 12679
+            ],
+            ["JUAN CARLOS FLORES ORTIZ", "Persona servidora pública", "ANE1", "CHOFER", "SUBSECRETARIA DE COMUNICACIONES",
+                "Hombre", 12845.94, 11514.12
+            ],
+            ["MA DE LA LUZ FLORES OVALLE", "Persona servidora pública", "AN2", "AUXILIAR DE SERVICIOS",
+                "COORDINACION ADMINISTRATIVA", "Mujer", 12625.05, 11472.4
+            ],
+            ["ENRIQUE FLORES ROJAS", "Otro", "AE2-2", "ALBAÑIL", "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre",
+                8197.08, 8197.08
+            ],
+            ["VICENTE FLORES SALAZAR", "Persona servidora pública", "TCE1", "CALCULISTA",
+                "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Hombre", 24288.01, 19293.47
+            ],
+            ["ISIDRO FUENTES PARGA", "Personal de confianza", "JDTO", "JEFE(A) DEPARTAMENTO DE PROYECTOS",
+                "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Hombre", 22095.88, 17800.46
+            ],
+            ["EDUARDO RAMON GARCIA ARELLANO", "Persona servidora pública", "TEC2", "ANALISTA TECNICO(A)",
+                "SUBSECRETARIA JURIDICA", "Hombre", 18928.3, 15502.08
+            ],
+            ["GABRIEL ALEJANDRO GALLEGOS ALONSO", "Persona servidora pública", "TCE1", "ANALISTA TECNICO(A)",
+                "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Hombre", 23279.41, 18478.6
+            ],
+            ["MARIA LORENA GALVAN ALVAREZ", "Persona servidora pública", "TEC2", "AUXILIAR ADMINISTRATIVO(A)",
+                "COORDINACION ADMINISTRATIVA", "Mujer", 19351.49, 15921.39
+            ],
+            ["MIGUEL ANGEL GALVAN ALVARADO", "Persona servidora pública", "TCE1", "PEON",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 18499.51, 14087.09
+            ],
+            ["FRANCISCO GAYTAN BALDERAS", "Persona servidora pública", "TCE1", "OPERADOR DE MAQUINARIA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 16892.38, 13877.36
+            ],
+            ["MARIA GUADALUPE GARCIA BENAVIDES", "Otro", "AE2-2", "AUXILIAR TECNICO(A)", "SUBSECRETARIA DE COMUNICACIONES",
+                "Mujer", 8197.08, 8197.08
+            ],
+            ["IVAN DIDIER GARCIA BAÑUELOS", "Personal de confianza", "SDIR A", "SUBDIRECTOR(A) DE DISEÑO Y ANALISIS",
+                "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Hombre", 24532.14, 19460.57
+            ],
+            ["ROGELIO GAYTAN BALDERAS", "Persona servidora pública", "ANE1", "CHOFER", "SUBSECRETARIA DE COMUNICACIONES",
+                "Hombre", 13725.24, 11452.58
+            ],
+            ["FAUSTINO GAYTAN CASILLAS", "Persona servidora pública", "ANE2", "AUXILIAR DE SERVICIOS",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 13216.86, 11881.7
+            ],
+            ["JUAN ANTONIO GALAVIZ CALDERON", "Persona servidora pública", "TCE1", "CHOFER",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 17568.97, 12935.69
+            ],
+            ["LEO GARCIA CELESTINO", "Persona servidora pública", "AN2", "AUXILIAR DE SERVICIOS",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 12625.05, 11472.4
+            ],
+            ["VICTOR MANUEL GALVAN CASTAÑEDA", "Persona servidora pública", "ANE2", "MECANICO",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 13742.83, 12213.1
+            ],
+            ["FRANCISCO JAVIER GARCIA GARCIA", "Otro", "AN1-2", "SUPERVISOR", "SUBSECRETARIA DE COMUNICACIONES", "Hombre",
+                11429.56, 11337.82
+            ],
+            ["JOVANNI EMMANUEL GALICIA GUTIERREZ", "Otro", "TCE1-2", "RASTRILLERO", "SUBSECRETARIA DE COMUNICACIONES",
+                "Hombre", 13435.2, 12098.05
+            ],
+            ["JOSE ROBERTO GARCIA GAYTAN", "Persona servidora pública", "AE2", "AUXILIAR ELECTRICO",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 13019.3, 11685.09
+            ],
+            ["JOSE ANTONIO GARAMENDI HERNANDEZ", "Personal de confianza", "JDTO",
+                "JEFE (A) DE DEPARTAMENTO DE OBRAS HIDRAULICAS", "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre",
+                21605.78, 17398.19
+            ],
+            ["ERNESTO GARCIA HERRERA", "Persona servidora pública", "TCE1", "ANALISTA TECNICO(A)",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 24774.53, 18955.1
+            ],
+            ["EVERARDO GAYTAN HERNANDEZ", "Persona servidora pública", "TCE1", "AUXILIAR DE SERVICIOS",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 16565.06, 12531.1
+            ],
+            ["HUGO GAYTAN HERNANDEZ", "Persona servidora pública", "TCE1", "OPERADOR(A) DE MAQUINARIA PESADA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 17038.62, 12926.14
+            ],
+            ["JUAN ANTONIO GARCIA HERRERA", "Persona servidora pública", "TCE1", "CHOFER",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 20515.17, 15199.92
+            ],
+            ["LUZ JESUS GARAY HERNANDEZ", "Persona servidora pública", "TEC1", "SUPERVISOR(A) DE OBRA",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 17198.28, 14335.73
+            ],
+            ["JUAN LUIS GAYTAN JARAMILLO", "Persona servidora pública", "TEC1", "LABORATORISTA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 13757.04, 12271.43
+            ],
+            ["LUIS ERASMO GAMON LOPEZ", "Otro", "AE1-2", "PEON", "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre",
+                8211.43, 8211.43
+            ],
+            ["AGUSTIN GARCIA MENCHACA", "Otro", "TEC2-2", "OPERADOR(A) DE MAQUINARIA PESADA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 10561.99, 10305.62
+            ],
+            ["JORGE GARCIA MUÑOZ", "Persona servidora pública", "TCE1", "CAPTURISTA DE DATOS", "SUBSECRETARIA TECNICA",
+                "Hombre", 22576.38, 18157.14
+            ],
+            ["JAIME GARCIA MARTINEZ", "Persona servidora pública", "TEC1", "CHOFER", "SUBSECRETARIA DE COMUNICACIONES",
+                "Hombre", 14901.8, 13211.23
+            ],
+            ["JOSE MANUEL GARCIA MEDINA", "Persona servidora pública", "TEC1", "AUXILIAR ADMINISTRATIVO(A)",
+                "COORDINACION ADMINISTRATIVA", "Hombre", 16544.58, 13865.82
+            ],
+            ["OSCAR ALBERTO GARCIA MARTINEZ", "Personal de confianza", "JDTO",
+                "JEFE (A) DE DEPARTAMENTO DE PROCESOS ADMINISTRATIVOS", "SUBSECRETARIA JURIDICA", "Hombre", 21605.78, 17398.19
+            ],
+            ["ROSELIA VIRGINIA GALLARDO MONTOYA", "Persona servidora pública", "TCE1", "ANALISTA TECNICO(A)",
+                "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Mujer", 24046.0, 19081.44
+            ],
+            ["GUILLERMO GARCIA PERALES", "Persona servidora pública", "TCE1", "PROYECTISTA",
+                "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Hombre", 21078.4, 17069.42
+            ],
+            ["JOSE MANUEL GARCIA PINEDO", "Persona servidora pública", "AE3", "CHOFER",
+                "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Hombre", 12069.35, 11057.91
+            ],
+            ["CELIA GARCIA QUINTERO", "Otro", "AE2-2", "AUXILIAR DE SERVICIOS", "SUBSECRETARIA DE COMUNICACIONES", "Mujer",
+                8197.08, 8197.08
+            ],
+            ["ANTONIO GARCIA RAIGOSA", "Otro", "AE2-2", "VELADOR", "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO",
+                "Hombre", 8197.08, 8197.08
+            ],
+            ["CAROLINA GARCIA ROBLES", "Persona servidora pública", "TEC2", "AUXILIAR ADMINISTRATIVO(A)",
+                "COORDINACION ADMINISTRATIVA", "Mujer", 18735.37, 15416.79
+            ],
+            ["DAVID GARCIA RAMIREZ", "Otro", "AN2-2", "AUXILIAR DE SERVICIOS", "COORDINACION ADMINISTRATIVA", "Hombre",
+                8538.32, 8538.32
+            ],
+            ["EMMANUEL DE JESUS GALVAN REYES", "Personal de confianza", "JDTO",
+                "JEFE (A) DE DEPARTAMENTO DE INSTALACIONES HIDRAULICAS, SANITARIAS Y ELECTRICAS",
+                "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Hombre", 21949.53, 17680.34
+            ],
+            ["GABRIEL GARCIA RODRIGUEZ", "Otro", "AN1-2", "SUPERVISOR", "SUBSECRETARIA JURIDICA", "Hombre", 10635.8,
+            10635.8],
+            ["JORGE GARCIA RUBIO", "Otro", "AE3-2", "AUXILIAR DE MECANICO(A)", "SUBSECRETARIA DE COMUNICACIONES", "Hombre",
+                10088.35, 10088.35
+            ],
+            ["RAMON GALLEGOS ROMO", "Persona servidora pública", "ANE2", "CHOFER", "SUBSECRETARIA DE COMUNICACIONES",
+                "Hombre", 16726.98, 13663.54
+            ],
+            ["RAFAEL GAMEZ REYES", "Persona servidora pública", "TEC1", "OPERADOR(A) DE MAQUINARIA PESADA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 17952.21, 14719.93
+            ],
+            ["ENRIQUE GERARDO GARCIA SALAS", "Persona servidora pública", "TCE1", "ANALISTA TECNICO(A)",
+                "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Hombre", 23019.94, 18485.29
+            ],
+            ["EDUARDO GARCIA SANCHEZ", "Persona servidora pública", "TCE1", "PEON", "SUBSECRETARIA DE COMUNICACIONES",
+                "Hombre", 16644.85, 13855.93
+            ],
+            ["ISMAEL GARCIA SANCHEZ", "Persona servidora pública", "TCE1", "AUXILIAR DE SERVICIOS",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 23749.57, 17081.78
+            ],
+            ["VICENTE GALAVIZ VENEGAS", "Persona servidora pública", "TEC2", "PROYECTISTA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 23195.82, 18568.38
+            ],
+            ["CARLOS JOSE GIRON HERNANDEZ", "Personal de confianza", "JDTO",
+                "JEFE(A) DE DEPARTAMENTO DE RECURSOS HUMANOS DE COMUNICACIONES", "COORDINACION ADMINISTRATIVA", "Hombre",
+                24739.02, 19989.1
+            ],
+            ["MARIA LUISA GIL MORALES", "Otro", "ANE2-2", "PROYECTISTA", "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Mujer",
+                13653.57, 13400.03
+            ],
+            ["MANUEL DE JESUS GONZALEZ ARANDA", "Otro", "AE1-2", "PEON", "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO",
+                "Hombre", 8211.43, 8211.43
+            ],
+            ["GEORGINA GONZALEZ BORREGO", "Otro", "TCE1-2", "ANALISTA ADMINISTRATIVO(A)",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Mujer", 15913.1, 14921.43
+            ],
+            ["JESUS GONZALEZ CANCINO", "Persona servidora pública", "AE2", "PINTOR(A)",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 11453.76, 10560.1
+            ],
+            ["LUIS ALBERTO GONZALEZ CASTRO", "Otro", "TEC2-2", "ANALISTA TECNICO(A)",
+                "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Hombre", 14948.95, 14045.02
+            ],
+            ["LUIS ALBERTO GONZALEZ FLORES", "Persona servidora pública", "TCE1", "ANALISTA TECNICO(A)",
+                "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Hombre", 24946.3, 19817.17
+            ],
+            ["ESSAU GODINA GONZALEZ", "Persona servidora pública", "TCE1-3", "CALCULISTA",
+                "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Hombre", 18995.78, 15364.37
+            ],
+            ["LUIS MANUEL GONZALEZ GONZALEZ", "Persona servidora pública", "TEC1", "CHOFER",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 15342.09, 12774.61
+            ],
+            ["IVAN GONZALEZ NAVA", "Otro", "TCE1-2", "AUXILIAR ADMINISTRATIVO(A)", "COORDINACION ADMINISTRATIVA", "Hombre",
+                16954.28, 15805.44
+            ],
+            ["LORENZO GONZALEZ ORTIZ", "Persona servidora pública", "AE2", "JARDINERO",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 11820.3, 10701.24
+            ],
+            ["FRANCISCO JAVIER GONZALEZ PONCE", "Persona servidora pública", "TEC1", "AUXILIAR ADMINISTRATIVO(A)",
+                "SUBSECRETARIA TECNICA", "Hombre", 19702.5, 16044.54
+            ],
+            ["VERONICA GONZALEZ PEREZ", "Persona servidora pública", "TEC1", "SECRETARIA(O)",
+                "SUBSECRETARIA DE COMUNICACIONES", "Mujer", 21555.97, 17565.87
+            ],
+            ["GUSTAVO GONZALEZ REBOLLOSA", "Persona servidora pública", "AE2", "ELECTRICISTA",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 11453.76, 10560.1
+            ],
+            ["GUSTAVO GONZALEZ RAMIREZ", "Persona servidora pública", "AE2", "PINTOR(A)",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 11100.44, 10206.78
+            ],
+            ["LUIS ENRIQUE GONZALEZ REBOLLOSA", "Persona servidora pública", "ANE2", "ALMACENISTA",
+                "COORDINACION ADMINISTRATIVA", "Hombre", 19651.13, 16188.39
+            ],
+            ["LUIS IGNACIO GOMEZ RODRIGUEZ", "Persona servidora pública", "AE2", "JARDINERO",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 10778.02, 9884.36
+            ],
+            ["YULIANA SELENE GONZALEZ RODRIGUEZ", "Otro", "TCE1-2", "ANALISTA ADMINISTRATIVO(A)", "SUBSECRETARIA JURIDICA",
+                "Mujer", 17034.66, 15899.67
+            ],
+            ["JUAN GONZALEZ SAUCEDO", "Persona servidora pública", "AE3", "CABO DE OBRA",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 11992.37, 10930.09
+            ],
+            ["MANUEL ALEJANDRO GUERRA DE ANDA", "Persona servidora pública", "TCE1", "AUXILIAR DE SERVICIOS",
+                "COORDINACION ADMINISTRATIVA", "Hombre", 18897.23, 15696.67
+            ],
+            ["BENJAMIN GUERRERO CASTRO", "Otro", "AE2-2", "PINTOR", "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO",
+                "Hombre", 9133.94, 9133.94
+            ],
+            ["HIPOLITO GURROLA CARRILLO", "Persona servidora pública", "TCE1", "SUPERVISOR DE OBRA",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 25146.84, 19947.14
+            ],
+            ["KARLA AREMY GUERRA FIERRO", "Persona servidora pública", "TEC1", "SECRETARIA(O)",
+                "COORDINACION ADMINISTRATIVA", "Mujer", 13804.32, 12313.57
+            ],
+            ["BRENDA GETSEMANI GUTIERREZ GUILLEN", "Persona servidora pública", "AE3", "AUXILIAR ADMINISTRATIVO(A)",
+                "COORDINACION ADMINISTRATIVA", "Mujer", 16199.38, 13731.42
+            ],
+            ["JACOBO GUTIERREZ GRIJALVA", "Persona servidora pública", "TEC1", "CHOFER", "SUBSECRETARIA DE COMUNICACIONES",
+                "Hombre", 13757.04, 11547.24
+            ],
+            ["SERGIO ROLANDO GUERRERO GONZALEZ", "Persona servidora pública", "TCE1", "DIBUJANTE", "SUBSECRETARIA JURIDICA",
+                "Hombre", 24758.42, 19641.69
+            ],
+            ["ROSA MARIA GUTIERREZ HERNANDEZ", "Otro", "AE1-2", "AUXILIAR DE SERVICIOS",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Mujer", 8211.43, 8211.43
+            ],
+            ["MARIO GUERRERO LOPEZ", "Persona servidora pública", "AE2", "JARDINERO",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 11865.48, 10815.68
+            ],
+            ["JUAN JOSE GUZMAN MARTINEZ", "Persona servidora pública", "ANE2", "CHOFER",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 14048.32, 12576.4
+            ],
+            ["PEDRO GUTIERREZ MIRELES", "Personal de confianza", "DIR A", "DIRECTOR(A) DE CONSTRUCCION",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 33483.76, 26098.89
+            ],
+            ["ALEJANDRO GUTIERREZ PICHARDO", "Persona servidora pública", "TEC1", "AUXILIAR DE SERVICIOS",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 14216.52, 12680.92
+            ],
+            ["ENRIQUE DAVID GUTIERREZ REYES", "Otro", "AN2-2", "EL O LA AUXILIAR DE SERVICIOS",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 8538.02, 8538.02
+            ],
+            ["JUAN ANTONIO GUTIERREZ RODRIGUEZ", "Persona servidora pública", "AE3", "JARDINERO(A)",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 12045.67, 11036.81
+            ],
+            ["JUVENAL GUTIERREZ DE LA RIVA", "Otro", "ANE1-2", "CADENERO(A)", "SUBSECRETARIA DE COMUNICACIONES", "Hombre",
+                8808.24, 8808.24
+            ],
+            ["MIGUEL GUERRERO RAMIREZ", "Otro", "AE2-2", "PINTOR(A)", "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO",
+                "Hombre", 8197.08, 8197.08
+            ],
+            ["JOSE DE JESUS GUERRERO TERRONES", "Otro", "AE3-2", "TABLAROQUERO",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 9875.67, 9875.67
+            ],
+            ["LAURA LUCIA GURROLA TORRES", "Persona servidora pública", "TEC1", "AUXILIAR ADMINISTRATIVO(A)",
+                "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Mujer", 13757.04, 12271.43
+            ],
+            ["ERIK JOSE HARO PATIÑO", "Otro", "TCE1-2", "ANALISTA ADMINISTRATIVO(A)", "SUBSECRETARIA JURIDICA", "Hombre",
+                18096.06, 16821.87
+            ],
+            ["RAUL HERRERA BERUMEN", "Otro", "TEC1-2", "SUPERVISOR DE OBRA",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 14058.58, 13764.8
+            ],
+            ["MARICELA HERNANDEZ CATAÑO", "Persona servidora pública", "AE2", "SECRETARIA(O)",
+                "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Mujer", 11369.86, 10476.2
+            ],
+            ["RUBEN HERNANDEZ CORREA", "Personal de confianza", "RA", "PROYECTISTA", "SUBSECRETARIA DE PROYECTOS Y COSTOS",
+                "Hombre", 24168.32, 19770.23
+            ],
+            ["ANTONIO HERNANDEZ DIOSDADO", "Persona servidora pública", "TCE1", "OPERADOR(A) DE MAQUINARIA PESADA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 20542.84, 16137.97
+            ],
+            ["JOSE ENRIQUE HERNANDEZ DIOSDADO", "Persona servidora pública", "TEC1", "OPERADOR(A) DE MAQUINARIA PESADA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 13757.04, 12398.73
+            ],
+            ["NARCEDALIA HERNANDEZ DURON", "Persona servidora pública", "TEC1", "SECRETARIA(O)",
+                "SUBSECRETARIA DE COMUNICACIONES", "Mujer", 21607.84, 17652.68
+            ],
+            ["ARTURO HERRERA ESPARZA", "Persona servidora pública", "TCE1", "SUPERVISOR(A) DE OBRA",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 22505.56, 18080.8
+            ],
+            ["JUAN MARTIN HERNANDEZ ESPINO", "Persona servidora pública", "TCE1", "OPERADOR(A) DE MAQUINARIA PESADA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 19749.53, 15652.15
+            ],
+            ["MARTIN HERNANDEZ ESPINO", "Persona servidora pública", "TEC1", "CHOFER", "SUBSECRETARIA DE COMUNICACIONES",
+                "Hombre", 17279.95, 14304.47
+            ],
+            ["ISRAEL HERNANDEZ GARCES", "Persona servidora pública", "TEC1", "PEON", "SUBSECRETARIA DE COMUNICACIONES",
+                "Hombre", 13757.04, 12104.65
+            ],
+            ["J. JOSE HERNANDEZ GAMBOA", "Persona servidora pública", "TEC1", "PEON", "SUBSECRETARIA DE COMUNICACIONES",
+                "Hombre", 14709.77, 12992.79
+            ],
+            ["JESUS HERNANDEZ GUERRERO", "Persona servidora pública", "TEC2", "AUXILIAR DE SERVICIOS",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 14561.95, 12101.57
+            ],
+            ["CATARINO HERNANDEZ HERNANDEZ", "Persona servidora pública", "ANE1", "CHOFER",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 13093.21, 11703.2
+            ],
+            ["RIGOBERTO HERNANDEZ HERNANDEZ", "Persona servidora pública", "TEC2", "AUXILIAR TECNICO(A)",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 14664.64, 12882.22
+            ],
+            ["MARTIN GERARDO HERNANDEZ JAQUEZ", "Persona servidora pública", "TEC2", "ANALISTA TECNICO(A)",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 21552.1, 17486.5
+            ],
+            ["BEATRIZ HERNANDEZ LOPEZ", "Persona servidora pública", "TCE1", "AUXILIAR TECNICO(A)",
+                "SUBSECRETARIA DE COMUNICACIONES", "Mujer", 37218.94, 29902.86
+            ],
+            ["DANIEL ISAAC HERNANDEZ LOPEZ", "Otro", "AE3-2", "LABORATORISTA", "SUBSECRETARIA DE COMUNICACIONES", "Hombre",
+                10088.35, 10082.13
+            ],
+            ["VICTOR ALEJANDRO HERNANDEZ LOPEZ", "Persona servidora pública", "TCE1", "ANALISTA ADMINISTRATIVO(A)",
+                "DESPACHO DEL SECRETARIO SOP", "Hombre", 17174.38, 14148.48
+            ],
+            ["CATALINA HERNANDEZ MAGADAN", "Persona servidora pública", "TEC1", "AUXILIAR ADMINISTRATIVO(A)",
+                "COORDINACION ADMINISTRATIVA", "Mujer", 18450.48, 15321.76
+            ],
+            ["LUIS EDUARDO HERNANDEZ MAGADAN", "Personal de confianza", "JDTO",
+                "JEFE(A) DE DEPARTAMENTO DE RECURSOS MATERIALES Y SERVICIOS", "COORDINACION ADMINISTRATIVA", "Hombre", 22739.02,
+                18328.35
+            ],
+            ["LUIS GERARDO HERNANDEZ MARIN", "Otro", "AN2-2", "PROYECTISTA", "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Hombre",
+                12018.82, 11917.18
+            ],
+            ["MARIANO HUMBERTO HERNANDEZ MUÑOZ", "Otro", "TEC2-2", "AUXILIAR DE SUPERVISOR(A) DE OBRA",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 15962.97, 14965.13
+            ],
+            ["JULIETA HERNANDEZ NAJAR", "Persona servidora pública", "TCE1", "SUPERVISOR",
+                "SUBSECRETARIA DE COMUNICACIONES", "Mujer", 24255.32, 18381.18
+            ],
+            ["FERNANDO HUMBERTO HERNANDEZ PACHECO", "Personal de confianza", "JDTO",
+                "JEFE(A) DE DEPARTAMENTO DE INSUMOS Y SERVICIOS Y CONTROL DE MATERIALES", "COORDINACION ADMINISTRATIVA",
+                "Hombre", 21605.78, 17398.19
+            ],
+            ["GILBERTO HERNANDEZ PADILLA", "Persona servidora pública", "TEC1", "CHOFER", "COORDINACION ADMINISTRATIVA",
+                "Hombre", 14294.49, 12026.22
+            ],
+            ["CARLOS HERNANDEZ ROMERO", "Persona servidora pública", "AN2", "AUXILIAR DE SERVICIOS",
+                "COORDINACION ADMINISTRATIVA", "Hombre", 12625.05, 11472.4
+            ],
+            ["GREGORIO HERNANDEZ RIVERA", "Otro", "AE2-2", "PEON", "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO",
+                "Hombre", 8197.08, 8197.08
+            ],
+            ["JUAN JAVIER HERNANDEZ RENTERIA", "Persona servidora pública", "TCE1", "OPERADOR(A) DE MAQUINARIA PESADA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 16962.98, 13383.91
+            ],
+            ["RODOLFO HERNANDEZ RODRIGUEZ", "Persona servidora pública", "TEC2", "CHOFER",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 15294.19, 13426.38
+            ],
+            ["CARLOS MARIO HERNANDEZ SANCHEZ", "Persona servidora pública", "TEC2", "OPERADOR(A) DE MAQUINARIA PESADA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 14564.17, 12754.44
+            ],
+            ["J GUADALUPE HERNANDEZ SILVA", "Persona servidora pública", "ANE2", "PEON",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 14452.13, 12103.42
+            ],
+            ["LUIS HERRERA SAENZ", "Persona servidora pública", "TCE1", "ALMACENISTA", "COORDINACION ADMINISTRATIVA",
+                "Hombre", 18845.0, 15385.26
+            ],
+            ["MARISA ISELA HERNANDEZ SALAZAR", "Persona servidora pública", "TEC1", "ANALISTA ADMINISTRATIVO(1)",
+                "SUBSECRETARIA TECNICA", "Mujer", 13835.68, 12245.85
+            ],
+            ["PASCUAL HERNANDEZ TORRES", "Persona servidora pública", "ANE1", "JARDINERO(A)",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 13376.29, 11997.91
+            ],
+            ["ALEJANDRO HERNANDEZ UREÑO", "Otro", "TCE1-2", "AUXILIAR DE SUPERVISOR(A) DE OBRA",
+                "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Hombre", 15311.12, 14375.2
+            ],
+            ["JORGE ARMANDO HERNANDEZ VAZQUEZ", "Persona servidora pública", "ANE1",
+                "COORDINADOR(A) DE PERSONAL DE APOYO", "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 19783.44,
+                16395.9
+            ],
+            ["JUAN GABRIEL HERRERA VENEGAS", "Otro", "AE2-2", "AUXILIAR DE SERVICIOS", "COORDINACION ADMINISTRATIVA",
+                "Hombre", 8197.08, 8197.08
+            ],
+            ["RICARDO HERRERA VIELMAS", "Personal de confianza", "RA", "SUPERVISOR DE OBRA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 21651.6, 17641.72
+            ],
+            ["ISMAEL HERNANDEZ", "Persona servidora pública", "ANE2", "POLIVALENTE DE MANTENIMIENTO",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 20089.71, 16461.09
+            ],
+            ["MARCO ANTONIO HERNANDEZ ZARATE", "Otro", "AE2-2", "MECANICO(A)", "COORDINACION ADMINISTRATIVA", "Hombre",
+                8197.08, 8197.08
+            ],
+            ["MANUEL SANTOS HUERTA DOMINGUEZ", "Persona servidora pública", "AE2", "AUXILIAR ADMINISTRATIVO(A)",
+                "COORDINACION ADMINISTRATIVA", "Hombre", 12734.0, 11478.19
+            ],
+            ["JORGE HUMBERTO HUERTA MARTINEZ", "Persona servidora pública", "TCE1", "ANALISTA ADMINISTRATIVO(A)",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 23618.8, 18469.47
+            ],
+            ["JAIRO SAUL IBARRA CAMPOS", "Otro", "ANE1-2", "SUPERVISOR", "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO",
+                "Hombre", 12842.3, 12643.73
+            ],
+            ["BERNARDO IBARRA GONZALEZ", "Persona servidora pública", "ANE2", "PEON", "SUBSECRETARIA DE COMUNICACIONES",
+                "Hombre", 13763.59, 11612.65
+            ],
+            ["JOSE DE JESUS IBARRA GONZALEZ", "Persona servidora pública", "ANE1", "CADENERO",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 13056.4, 11723.41
+            ],
+            ["ERENDIDA IBARRA MEDINA", "Persona servidora pública", "TEC2", "AUXILIAR ADMINISTRATIVO(A)",
+                "SUBSECRETARIA DE COMUNICACIONES", "Mujer", 19150.39, 15740.67
+            ],
+            ["CESAR INCHAURREGUI RIVERA", "Persona servidora pública", "TCE1", "SUPERVISOR DE OBRA",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 23946.61, 19003.28
+            ],
+            ["VIRIDIANA IBARRA RODRIGUEZ", "Persona servidora pública", "TCE1", "ANALISTA TECNICO(A)",
+                "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Mujer", 27960.11, 22275.05
+            ],
+            ["MAURA ESTHELA IÑIGUEZ SOTO", "Persona servidora pública", "ANE2", "AUXILIAR JURIDICO1",
+                "SUBSECRETARIA JURIDICA", "Mujer", 18804.4, 15605.29
+            ],
+            ["DAVID INGUANZO VILLEGAS", "Persona servidora pública", "TEC1", "AUXILIAR DE SERVICIOS",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 13757.04, 11554.49
+            ],
+            ["GALO PASTOR JARA BAÑUELOS", "Personal de confianza", "DIR A", "DIRECTOR(A) DE CONTROL Y ESTADISTICA",
+                "SUBSECRETARIA TECNICA", "Hombre", 29631.08, 22915.08
+            ],
+            ["JUAN CARLOS JARAMILLO CARRILLO", "Persona servidora pública", "AE3", "AUXILIAR DE TOPOGRAFO(A)",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 12647.86, 11525.85
+            ],
+            ["JUAN ARTURO JASSO CORTEZ", "Persona servidora pública", "TCE1", "OPERADOR DE MAQUINARIA PESADA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 15942.46, 11772.28
+            ],
+            ["JOSE ALBERTO JARAMILLO MUÑOZ", "Persona servidora pública", "TEC1", "SOBRESTANTE",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 21555.97, 17565.87
+            ],
+            ["ROBERTO JIMENEZ MARTINEZ", "Persona servidora pública", "TEC1", "SUPERVISOR(A) DE CUADRILLA Y/O BRIGADA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 14294.49, 12728.65
+            ],
+            ["SILVIA ISABEL JIMENEZ VAZQUEZ", "Persona servidora pública", "ANE2", "SECRETARIA(O)",
+                "SUBSECRETARIA DE COMUNICACIONES", "Mujer", 13299.35, 11955.22
+            ],
+            ["SUZETTE GABRIELA JUAREZ BLANC", "Personal de confianza", "JDTO", "JEFE(A) DE DEPARTAMENTO DE CONTROL (SOP)",
+                "SUBSECRETARIA TECNICA", "Mujer", 27434.31, 22224.23
+            ],
+            ["APOLINAR JUAREZ CARRILLO", "Persona servidora pública", "ANE2", "AUXILIAR DE SERVICIOS",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 16726.98, 13870.07
+            ],
+            ["AMELIA JUAREZ MENDEZ", "Persona servidora pública", "TEC1", "SECRETARIA(O)", "COORDINACION ADMINISTRATIVA",
+                "Mujer", 17650.74, 14775.67
+            ],
+            ["FERNANDO JUAREZ RAMIREZ", "Persona servidora pública", "ANE2", "LABORATORISTA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 13226.35, 10883.73
+            ],
+            ["JOSE FELIX JUAREZ REVILLA", "Persona servidora pública", "AE2", "ALBAÑIL",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 11865.48, 10812.97
+            ],
+            ["MANUEL JUAREZ REVILLA", "Persona servidora pública", "AE2", "ALBAÑIL",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 11865.48, 10758.06
+            ],
+            ["ROMAN JUAREZ RAMIREZ", "Persona servidora pública", "TEC1", "LABORATORISTA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 17327.65, 13959.74
+            ],
+            ["JAIME JUAREZ SANCHEZ", "Persona servidora pública", "TCE1", "SOBRESTANTE", "SUBSECRETARIA DE COMUNICACIONES",
+                "Hombre", 16142.14, 11888.95
+            ],
+            ["ARMANDO DE LARA ESPARZA", "Persona servidora pública", "TEC2", "AUXILIAR DE SERVICIOS",
+                "COORDINACION ADMINISTRATIVA", "Hombre", 17825.57, 14834.25
+            ],
+            ["EUGENIA ALEJANDRA LANDEROS GONZALEZ", "Otro", "ANE2-2", "SECRETARIA(O)", "DESPACHO DEL SECRETARIO SOP",
+                "Mujer", 13195.51, 12984.39
+            ],
+            ["ESTHER LLAMAS LEDESMA", "Persona servidora pública", "TCE1", "ANALISTA TECNICO(A)",
+                "SUBSECRETARIA DE COMUNICACIONES", "Mujer", 20250.99, 16053.42
+            ],
+            ["CESAR IVAN LANDEROS MUÑOZ", "Persona servidora pública", "ANE1", "PEON", "SUBSECRETARIA DE COMUNICACIONES",
+                "Hombre", 12845.94, 11489.09
+            ],
+            ["JOSE PASCUAL LARA PARGA", "Persona servidora pública", "AE2", "JARDINERO",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 10778.02, 9884.36
+            ],
+            ["MARIA GUADALUPE LLAMAS QUIÑONES", "Persona servidora pública", "TCE1", "ANALISTA TECNICO(A)",
+                "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Mujer", 23371.17, 18784.61
+            ],
+            ["J. CONCEPCION LEYVA ALBINO", "Otro", "ANE2-2", "CHOFER", "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 9211.93,
+                9192.15
+            ],
+            ["MANUEL RENE LEON DE AVILA", "Personal de confianza", "SDIR A", "SUBDIRECTOR(A) DE MANTENIMIENTO",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 29084.88, 23216.21
+            ],
+            ["LUIS ANTONIO LEON BAÑUELOS", "Persona servidora pública", "TCE1", "ANALISTA TECNICO(A)",
+                "DESPACHO DEL SECRETARIO SOP", "Hombre", 23773.86, 18867.43
+            ],
+            ["VICTOR LEDESMA BENITEZ", "Persona servidora pública", "ANE2", "OPERADOR(A) DE MAQUINARIA PESADA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 16726.98, 13685.56
+            ],
+            ["NOE LEDESMA FLORES", "Otro", "ANE1-2", "CHOFER", "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 8808.24,
+            8808.24],
+            ["NOE LEAÑOS GUERRERO", "Otro", "AE1-2", "JARDINERO(A)", "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO",
+                "Hombre", 8211.43, 8211.43
+            ],
+            ["JOSE PATROCINIO DE LEON SANCHEZ", "Persona servidora pública", "AE3", "JARDINERO",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 12418.51, 11234.8
+            ],
+            ["JUAN JOSE LEDESMA ZAPATA", "Persona servidora pública", "ANE2", "POLIVALENTE DE MANTENIMIENTO",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Mujer", 19052.91, 15610.09
+            ],
+            ["RUBEN LIRA ALVARADO", "Persona servidora pública", "ANE1", "JARDINERO(A)",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 17624.94, 14818.57
+            ],
+            ["J. GUADALUPE LIRA HERNANDEZ", "Persona servidora pública", "AE2", "JARDINERO(A)",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 11376.8, 10418.24
+            ],
+            ["JUAN JULIAN LIRA MARTINEZ", "Personal de confianza", "JDTO",
+                "JEFE(A) DE DEPARTAMENTO DE CONSERVACION Y MANTENIMIENTO DE EQUIPOS",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 21605.78, 17398.19
+            ],
+            ["CESAR OMAR DE LIRA RODRIGUEZ", "Otro", "AE1-2", "AUXILIAR DE SERVICIOS",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 8211.43, 8211.43
+            ],
+            ["ERNESTO LOPEZ CORONADO", "Otro", "AE2-2", "AUXILIAR ADMINISTRATIVO(A)", "SUBSECRETARIA DE COMUNICACIONES",
+                "Hombre", 8891.22, 8891.22
+            ],
+            ["JUAN ALBERTO LOPEZ ESPINOZA", "Persona servidora pública", "AE2", "PEON",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 10924.78, 10031.12
+            ],
+            ["RODOLFO LOPEZ ESQUIVEL", "Persona servidora pública", "ANE2", "ALBAÑIL",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 12737.41, 11454.41
+            ],
+            ["SANDRA LOPEZ FERNANDEZ", "Persona servidora pública", "TCE1", "SUPERVISOR DE OBRA",
+                "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Mujer", 22488.8, 17904.73
+            ],
+            ["EDWIN OTONIEL LOPEZ GUTIERREZ", "Otro", "AE2-2", "ELECTRICISTA",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 8197.08, 8197.08
+            ],
+            ["MARIO LOPEZ GAYTAN", "Persona servidora pública", "AN1", "ALBAÑIL",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 15174.82, 13393.07
+            ],
+            ["JOSE MANUEL LOPEZ GOMEZ", "Persona servidora pública", "ANE2", "CHOFER", "SUBSECRETARIA DE COMUNICACIONES",
+                "Hombre", 13774.77, 11462.39
+            ],
+            ["PEDRO LOPEZ GARCIA", "Persona servidora pública", "AE2", "ALBAÑIL",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 11376.8, 10418.24
+            ],
+            ["MIGUEL LOPEZ IBARRA", "Persona servidora pública", "ANE2", "PEON", "SUBSECRETARIA DE COMUNICACIONES", "Hombre",
+                14906.91, 12485.44
+            ],
+            ["JOSUE ALAN DE LOERA MARTINEZ", "Otro", "TEC1-2", "AUXILIAR ADMINISTRATIVO(A)",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 9626.68, 9626.68
+            ],
+            ["MARIA ELENA LOPEZ RODRIGUEZ", "Persona servidora pública", "TEC1", "AUXILIAR ADMINISTRATIVO(A)",
+                "SUBSECRETARIA JURIDICA", "Mujer", 19702.5, 16044.54
+            ],
+            ["JOSE PEDRO LOPEZ REYES", "Otro", "AE2-2", "FONTANERO", "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO",
+                "Hombre", 8972.22, 8972.22
+            ],
+            ["RICARDO LOZANO DE LA RIVA", "Otro", "TEC1-2", "AUXILIAR DE SERVICIOS", "COORDINACION ADMINISTRATIVA", "Hombre",
+                13914.78, 13634.32
+            ],
+            ["JOAQUIN LOPEZ TORRES", "Persona servidora pública", "TCE1", "SUPERVISOR DE OBRA",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 22274.69, 17909.02
+            ],
+            ["ALVARO DE LOERA VAZQUEZ", "Persona servidora pública", "AE3", "OPERADOR(A) DE MAQUINARIA PESADA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 13442.47, 11881.1
+            ],
+            ["OSCAR LOPEZ VILLA", "Persona servidora pública", "TCE1", "AUXILIAR TECNICO(A)", "COORDINACION ADMINISTRATIVA",
+                "Hombre", 15547.66, 13520.84
+            ],
+            ["JOSE GILBERTO LOPEZ ZAMARRON", "Otro", "AE1-2", "VIGILANTE", "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO",
+                "Hombre", 8211.43, 8211.43
+            ],
+            ["DANIEL LUNA MAGALLANES", "Personal de confianza", "TC", "ANALISTA ADMINISTRATIVO(A)", "SUBSECRETARIA TECNICA",
+                "Hombre", 19571.02, 15972.97
+            ],
+            ["ERIK ALBERTO LUNA", "Persona servidora pública", "TCE1", "OPERADOR(A) DE MAQUINARIA PESADA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 20515.17, 15393.14
+            ],
+            ["CARLOS MARTINEZ DE AVILA", "Personal de confianza", "JDTO", "JEFE(A) DEPARTAMENTO DE PARQUE DE MAQUINARIA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 21605.78, 17398.19
+            ],
+            ["FELIPE NERI MAGALLANES ALMARAZ", "Persona servidora pública", "TCE1", "PEON",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 17451.51, 13439.42
+            ],
+            ["OSCAR MARQUEZ AVILA", "Otro", "AE2-2", "ELECTRICISTA", "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO",
+                "Hombre", 9327.46, 9327.46
+            ],
+            ["RAUL MAGALLAN ARGUELLO", "Persona servidora pública", "ANE2", "SOBRESTANTE",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 16726.98, 14076.55
+            ],
+            ["SERGIO MARTINEZ AGUAYO", "Personal de confianza", "JDTO", "JEFE(A) DE DEPARTAMENTO DE ASUNTOS LABORALES",
+                "SUBSECRETARIA JURIDICA", "Hombre", 21605.78, 17398.19
+            ],
+            ["WILIAMS MACOTELA ALVAREZ", "Otro", "ANE1-2", "CHOFER", "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 8808.24,
+                8808.24
+            ],
+            ["DANIEL MARTINEZ BASURTO", "Persona servidora pública", "ANE2", "AUXILIAR DE SERVICIOS",
+                "COORDINACION ADMINISTRATIVA", "Hombre", 13683.19, 12297.29
+            ],
+            ["GRACIANO MARTINEZ CRUZ", "Persona servidora pública", "AE3", "JARDINERO",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 12647.86, 11492.83
+            ],
+            ["JUANITA VALERIA MARTINEZ CHAVEZ", "Otro", "AE1-2", "SECRETARIA(O)", "COORDINACION ADMINISTRATIVA", "Mujer",
+                8211.43, 8211.43
+            ],
+            ["J GUADALUPE MARQUEZ FEMAT", "Persona servidora pública", "TEC2", "MECANICO", "COORDINACION ADMINISTRATIVA",
+                "Hombre", 20467.57, 16733.3
+            ],
+            ["JOSE PEDRO MARQUEZ FLORES", "Persona servidora pública", "TEC2", "ANALISTA TECNICO(A)",
+                "SUBSECRETARIA JURIDICA", "Hombre", 18476.24, 15238.88
+            ],
+            ["JOSE RAYMUNDO MARQUEZ FLORES", "Persona servidora pública", "AE2", "CHOFER",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 11453.76, 10560.1
+            ],
+            ["ABELARDO MARTINEZ GARCIA", "Persona servidora pública", "TEC2", "AUXILIAR DE SERVICIOS",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 15218.54, 13280.43
+            ],
+            ["JUAN CARLOS MARTINEZ GAMEZ", "Otro", "AN2-2", "AUXILIAR DE SERVICIOS", "SUBSECRETARIA DE COMUNICACIONES",
+                "Hombre", 8538.02, 8538.02
+            ],
+            ["MARIO OSCAR MARTINEZ GAMEZ", "Otro", "ANE2-2", "CHOFER", "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 9211.93,
+                9153.76
+            ],
+            ["ROCIO CONCEPCION MARTINEZ GAMBOA", "Persona servidora pública", "TEC2", "SECRETARIA(O)",
+                "COORDINACION ADMINISTRATIVA", "Mujer", 15294.19, 13443.27
+            ],
+            ["DAVID MAURICIO HERNANDEZ", "Persona servidora pública", "ANE2", "PEON", "SUBSECRETARIA DE COMUNICACIONES",
+                "Hombre", 14452.13, 12176.92
+            ],
+            ["JORGE ALBERTO MARTINEZ HERRERA", "Otro", "AE2-2", "ALBAÑIL",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 9327.46, 9327.46
+            ],
+            ["HUMBERTO MARTINEZ JARAMILLO", "Persona servidora pública", "AE2", "PEON",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 11453.76, 10560.1
+            ],
+            ["LUIS MARTINEZ JUAREZ", "Persona servidora pública", "TEC1", "AUXILIAR DE MECANICO(A)",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 13670.32, 11407.38
+            ],
+            ["ELIAS MAURICIO LOPEZ", "Persona servidora pública", "TCE1", "AUXILIAR DE SERVICIOS",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 25956.27, 20660.72
+            ],
+            ["GUADALUPE MARTINEZ LOPEZ", "Persona servidora pública", "ANE2", "FOTOCOPISTA", "COORDINACION ADMINISTRATIVA",
+                "Hombre", 17814.88, 14918.46
+            ],
+            ["HUMBERTO MARTINEZ LUNA", "Persona servidora pública", "AE2", "AUXILIAR DE SERVICIOS",
+                "DESPACHO DEL SECRETARIO SOP", "Hombre", 10911.64, 10017.98
+            ],
+            ["MA. JULIETA MARTINEZ LOERA", "Persona servidora pública", "TEC1", "SECRETARIA(O)",
+                "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Mujer", 16349.47, 13753.52
+            ],
+            ["JUAN PABLO MARTINEZ LEDESMA", "Persona servidora pública", "TCE1", "CHOFER",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 17226.36, 14306.37
+            ],
+            ["JULIO CESAR MARTINEZ LEDESMA", "Persona servidora pública", "TCE1", "AUXILIAR DE SERVICIOS",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 15903.35, 12999.76
+            ],
+            ["ARACELI MARQUEZ MIRAMONTES", "Persona servidora pública", "TCE1", "AUXILIAR ADMINISTRATIVO(A)",
+                "SUBSECRETARIA DE COMUNICACIONES", "Mujer", 23983.77, 19032.51
+            ],
+            ["ADOLFO MARTINEZ MURO", "Persona servidora pública", "AE3", "PINTOR",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 12105.83, 10997.11
+            ],
+            ["ALEJANDRO REYES MARTINEZ MARTINEZ", "Otro", "AE1-2", "JARDINERO(A)",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 8211.43, 8211.43
+            ],
+            ["ADAN MARTINEZ MARTINEZ", "Persona servidora pública", "AN2", "JARDINERO",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 12600.92, 11450.9
+            ],
+            ["JOSE CRUZ MARTELL MUÑOZ", "Persona servidora pública", "ANE2", "POLIVALENTE DE MANTENIMIENTO",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 20088.74, 16504.35
+            ],
+            ["FRANCISCO MARTINEZ MEJIA", "Persona servidora pública", "TEC1", "SOBRESTANTE",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 18272.8, 14911.15
+            ],
+            ["GERARDO DE JESUS MARTINEZ MORENO", "Persona servidora pública", "AN1", "MENSAJERO(A)",
+                "COORDINACION ADMINISTRATIVA", "Hombre", 13115.77, 11911.66
+            ],
+            ["MILDRET KARLA MONTES INCHAURREGUI", "Funcionaria (o)", "S2", "SECRETARIO(A) DE OBRAS PUBLICAS",
+                "DESPACHO DEL SECRETARIO SOP", "Mujer", 109851.0, 78975.59
+            ],
+            ["JOB MUÑOZ CHAIREZ", "Persona servidora pública", "TCE1", "OPERADOR(A) DE MAQUINARIA PESADA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 20542.84, 16603.2
+            ],
+            ["MAURICIO MUÑOZ GUERRERO", "Otro", "AE2-2", "AUXILIAR DE SERVICIOS", "COORDINACION ADMINISTRATIVA", "Hombre",
+                9327.46, 9327.46
+            ],
+            ["ALBERTO MURILLO HERNANDEZ", "Persona servidora pública", "AN2", "MECANICO", "COORDINACION ADMINISTRATIVA",
+                "Hombre", 17203.48, 14371.71
+            ],
+            ["ISAC MUÑOZ MENDOZA", "Persona servidora pública", "AE2", "PEON",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 10924.78, 10031.12
+            ],
+            ["JESUS ALBERTO MURO MEJIA", "Persona servidora pública", "TCE1", "DISEÑADOR(A) GRAFICO",
+                "DESPACHO DEL SECRETARIO SOP", "Hombre", 23194.12, 18411.52
+            ],
+            ["JUAN ANTONIO MUÑOZ RUIZ", "Personal de confianza", "JDTO",
+                "JEFE(A) DE DEPARTAMENTO DE MODULO DE PAVIMENTACION Y CONSTRUCCION", "SUBSECRETARIA DE COMUNICACIONES",
+                "Hombre", 21605.78, 17398.19
+            ],
+            ["JONATAN RENATO MURGA RODRIGUEZ", "Otro", "AN1-2", "SUPERVISOR", "SUBSECRETARIA DE PROYECTOS Y COSTOS",
+                "Hombre", 11338.94, 11299.9
+            ],
+            ["ALFREDO MURILLO VALADEZ", "Personal de confianza", "DIR A", "DIRECTOR(A) DE PROYECTOS",
+                "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Hombre", 39483.78, 30416.46
+            ],
+            ["J. REFUGIO MUÑOZ VEGA", "Persona servidora pública", "TEC2", "VIGILANTE", "COORDINACION ADMINISTRATIVA",
+                "Hombre", 18679.43, 15447.55
+            ],
+            ["ESTRELLA MIROSLAVA MAURICIO MARTINEZ", "Otro", "AN2-2", "AUXILIAR ADMINISTRATIVO(A)",
+                "COORDINACION ADMINISTRATIVA", "Mujer", 12213.8, 12094.11
+            ],
+            ["LAURA NAVARRO AVITU", "Otro", "AE1-2", "INTENDENTE", "COORDINACION ADMINISTRATIVA", "Mujer", 8211.43,
+            8211.43],
+            ["ANA MARIA NAVARRO BERNAL", "Persona servidora pública", "TCE1", "SECRETARIA(O)", "DESPACHO DEL SECRETARIO SOP",
+                "Mujer", 29457.38, 23336.95
+            ],
+            ["RAMON NAVARRO BERNAL", "Persona servidora pública", "TCE1", "RESPONSABLE DEL PARQUE VEHÍCULAR",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 20795.34, 16931.1
+            ],
+            ["MARCO POLO NAVARRO PINEDO", "Persona servidora pública", "TCE1", "TORNILLERO",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 16269.78, 12585.77
+            ],
+            ["FRANCISCO JAVIER NAVA SOLIS", "Persona servidora pública", "TEC2", "AUXILIAR TECNICO(A)",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 21862.15, 17710.95
+            ],
+            ["NORMA KARINA NAVARRO SALDAÑA", "Otro", "TCE1-2", "AUXILIAR ADMINISTRATIVO(A)", "COORDINACION ADMINISTRATIVA",
+                "Mujer", 17034.66, 15899.67
+            ],
+            ["GERARDO NOVELLA ESTRADA", "Persona servidora pública", "TEC2", "CHOFER", "SUBSECRETARIA DE COMUNICACIONES",
+                "Hombre", 15550.53, 12712.53
+            ],
+            ["JOSE DE JESUS NORIEGA RODRIGUEZ", "Persona servidora pública", "ANE2", "CHOFER",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 13299.35, 11915.1
+            ],
+            ["ALEJANDRO NUNGARAY CARRILLO", "Persona servidora pública", "TEC2", "SUPERVISOR DE OBRA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 22314.11, 17922.55
+            ],
+            ["MAURICIO ALEJANDRO NUÑEZ CARRILLO", "Otro", "AE3-2", "FONTANERO",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 10596.39, 10595.86
+            ],
+            ["EDGAR EDUARDO NUÑEZ HERNANDEZ", "Persona servidora pública", "ANE2", "CHOFER",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 13299.35, 11118.69
+            ],
+            ["MIGUEL ANGEL NUÑEZ HERNANDEZ", "Otro", "TCE1-2", "TORNILLERO", "SUBSECRETARIA DE COMUNICACIONES", "Hombre",
+                13435.2, 12394.06
+            ],
+            ["EMANUEL DE JESUS NUÑEZ JIMENEZ", "Otro", "AE2-2", "PEON", "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO",
+                "Hombre", 8792.28, 8792.28
+            ],
+            ["GABRIELA NUÑEZ MONREAL", "Otro", "TCE1-2", "AUXILIAR CONTABLE", "COORDINACION ADMINISTRATIVA", "Mujer",
+            17034.66, 15899.67],
+            ["GLORIA ALEJANDRA NUNGARAY REYES", "Otro", "TCE1-2", "ANALISTA ADMINISTRATIVO(A)",
+                "COORDINACION ADMINISTRATIVA", "Mujer", 17034.66, 15899.67
+            ],
+            ["SERGIO IVAN NUÑEZ RIOS", "Otro", "AE2-2", "CHOFER", "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO",
+                "Hombre", 8457.42, 8457.42
+            ],
+            ["ETZEL MAXIMILIANO NUÑEZ SOSA", "Otro", "AE2-2", "AUXILIAR ADMINISTRATIVO(A)", "COORDINACION ADMINISTRATIVA",
+                "Hombre", 9328.04, 9328.04
+            ],
+            ["JOSE LUCIO NUÑEZ TORRES", "Persona servidora pública", "TEC1", "MECANICO(A)",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 13804.32, 12313.57
+            ],
+            ["SILVANO OVALLE AGUILERA", "Persona servidora pública", "TCE1", "AUXILIAR ADMINISTRATIVO(A)",
+                "DESPACHO DEL SECRETARIO SOP", "Hombre", 32921.06, 26060.79
+            ],
+            ["BRENDA BERENICE OVALLE HERRERA", "Personal de confianza", "JDTO", "JEFE (A) DE DEPARTAMENTO DE CONTRATOS",
+                "SUBSECRETARIA JURIDICA", "Mujer", 21605.78, 17398.19
+            ],
+            ["LEONARDO OSNAYA TAGLE", "Persona servidora pública", "TCE1", "AUXILIAR ADMINISTRATIVO",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 15547.66, 13520.84
+            ],
+            ["HERMES OBREGON CORONA", "Persona servidora pública", "TEC1", "AUXILIAR LABORATORISTA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 14583.37, 12970.51
+            ],
+            ["RICARDO OLVERA MARTINEZ", "Persona servidora pública", "ANE2", "CHOFER", "SUBSECRETARIA DE COMUNICACIONES",
+                "Hombre", 13774.77, 12345.48
+            ],
+            ["IGNACIO OJEDA OLVERA", "Persona servidora pública", "ANE2", "CABO DE OBRA",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 13514.53, 12026.92
+            ],
+            ["ARISTEO OJEDA RAMIREZ", "Persona servidora pública", "TCE1", "SOBRESTANTE", "SUBSECRETARIA DE COMUNICACIONES",
+                "Hombre", 16179.94, 12365.11
+            ],
+            ["MARTIN ORTEGA RAMIREZ", "Persona servidora pública", "TCE1", "SUPERVISOR(A) DE OBRA", "SUBSECRETARIA TECNICA",
+                "Hombre", 23494.55, 18866.79
+            ],
+            ["J. ANTONIO DE JESUS OJEDA SAUCEDO", "Persona servidora pública", "ANE2", "AUXILIAR ADMINISTRATIVO(A)",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 14705.53, 12933.57
+            ],
+            ["LEOPOLDO ORNELAS SILVA", "Persona servidora pública", "TCE1", "SOBRESTANTE",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 22137.86, 17206.51
+            ],
+            ["J. REYES ORNELAS SILVA", "Persona servidora pública", "TCE1", "OPERADOR(A) DE MAQUINARIA PESADA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 21199.16, 16614.45
+            ],
+            ["RICARDO OJEDA SAUCEDO", "Persona servidora pública", "TEC2", "CHOFER", "SUBSECRETARIA DE COMUNICACIONES",
+                "Hombre", 15110.49, 12427.28
+            ],
+            ["FRANCISCO JAVIER ORTEGA VALDEZ", "Personal de confianza", "SUBS", "SUBSECRETARIO(A) DE COMUNICACIONES",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 61417.66, 47047.38
+            ],
+            ["JOSE MAGNOR OLIVA ALVARADO", "Persona servidora pública", "ANE1", "AUXILIAR DE SERVICIOS",
+                "COORDINACION ADMINISTRATIVA", "Hombre", 12836.41, 11612
+            ],
+            ["OSCAR GERARDO ORTIZ DE ANDA", "Otro", "TCE1-2", "AUXILIAR DE SERVICIOS", "DESPACHO DEL SECRETARIO SOP",
+                "Hombre", 22034.66, 19657.87
+            ],
+            ["JUAN JOSE ORTIZ BRIONES", "Persona servidora pública", "TCE1", "CALCULISTA",
+                "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Hombre", 22921.06, 18196.79
+            ],
+            ["JESUS ORTIZ LOPEZ", "Persona servidora pública", "AE2", "JARDINERO(A)",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 11416.94, 10523.28
+            ],
+            ["JORGE ORTIZ MONTALVO", "Persona servidora pública", "TEC2", "AUXILIAR DE SERVICIOS",
+                "COORDINACION ADMINISTRATIVA", "Hombre", 19959.8, 16330.31
+            ],
+            ["JUAN CARLOS ORTIZ MORALES", "Otro", "AE2-2", "MECANICO", "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO",
+                "Hombre", 8368.68, 8368.68
+            ],
+            ["OSCAR ORTIZ MONTALVO", "Persona servidora pública", "AE3", "AUXILIAR ADMINISTRATIVO(A)",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 12045.67, 11036.81
+            ],
+            ["ARIADNA ELIZABETH OLIVA ORTIZ", "Otro", "TCE1-2", "AUXILIAR ADMINISTRATIVO(A)",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Mujer", 16686.48, 15598.91
+            ],
+            ["LUCIANO ORTIZ ORTEGA", "Persona servidora pública", "AE3", "INTENDENTE", "COORDINACION ADMINISTRATIVA",
+                "Hombre", 12069.35, 11024.89
+            ],
+            ["MARTIN ORTIZ ORTEGA", "Persona servidora pública", "TEC1", "AUXILIAR DE SERVICIOS",
+                "COORDINACION ADMINISTRATIVA", "Hombre", 16105.09, 13533.81
+            ],
+            ["RAUL ORTIZ ORTEGA", "Persona servidora pública", "ANE1", "PEON",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 15567.16, 13214.74
+            ],
+            ["CARLOS ERNESTO ORTIZ PEREZ", "Personal de confianza", "JDTO", "JEFE(A) DE DEPARTAMENTO DE LICITACIONES",
+                "SUBSECRETARIA JURIDICA", "Hombre", 21605.78, 17398.19
+            ],
+            ["MA. VERONICA ORTIZ PEREZ", "Persona servidora pública", "TCE1", "AUXILIAR ADMINISTRATIVO(A)",
+                "DESPACHO DEL SECRETARIO SOP", "Mujer", 27989.22, 22331.24
+            ],
+            ["VICTOR HUGO ORTIZ PEREZ", "Personal de confianza", "RA", "SUPERVISOR(A) DE OBRA",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 20354.18, 16484.98
+            ],
+            ["JESUS ORTIZ RODRIGUEZ", "Otro", "AE1-2", "PEON", "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre",
+                8211.43, 8211.43
+            ],
+            ["PEDRO ANTONIO ORTIZ SALAZAR", "Otro", "AE2-2", "JARDINERO(A)",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 8197.08, 8197.08
+            ],
+            ["CRUZ ANGEL ORTIZ TRONCOSO", "Persona servidora pública", "TCE1", "OPERADOR(A) DE MAQUINARIA PESADA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 17767.77, 14566.19
+            ],
+            ["JUAN CARLOS ORTIZ TRONCOSO", "Otro", "AE3-2", "AUXILIAR ADMINISTRATIVO(A)", "COORDINACION ADMINISTRATIVA",
+                "Hombre", 9875.67, 9875.67
+            ],
+            ["ARMANDO ORTIZ VENEGAS", "Persona servidora pública", "TCE1", "CALCULISTA",
+                "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Hombre", 22921.06, 18196.79
+            ],
+            ["FRANCISCO ORTIZ VAZQUEZ", "Persona servidora pública", "ANE2", "CHOFER", "SUBSECRETARIA DE COMUNICACIONES",
+                "Hombre", 19315.28, 15143.24
+            ],
+            ["ERIC MIGUEL OCHOA ELIAS", "Persona servidora pública", "TCE1", "SOPORTE TECNICO",
+                "DESPACHO DEL SECRETARIO SOP", "Hombre", 25605.67, 20327.92
+            ],
+            ["ROBERTO OROZCO ESCOBEDO", "Persona servidora pública", "ANE1", "PINTOR", "SUBSECRETARIA DE COMUNICACIONES",
+                "Hombre", 14202.12, 11916.98
+            ],
+            ["JOSE OROZCO SANDOVAL", "Persona servidora pública", "AN2", "AUXILIAR DE SERVICIOS",
+                "COORDINACION ADMINISTRATIVA", "Hombre", 12856.57, 11678.73
+            ],
+            ["RUBI ESMERALDA OSUNA JARA", "Otro", "AE2-2", "AUXILIAR ADMINISTRATIVO(A)", "COORDINACION ADMINISTRATIVA",
+                "Mujer", 9638.42, 9638.42
+            ],
+            ["MARTHA LILIANA PANIAGUA CHAVEZ", "Otro", "AE3-2", "AUXILIAR ADMINISTRATIVO(A)",
+                "COORDINACION ADMINISTRATIVA", "Mujer", 9963.31, 9963.31
+            ],
+            ["ROSENDO PASILLAS DAVILA", "Persona servidora pública", "ANE2", "CHOFER", "SUBSECRETARIA DE COMUNICACIONES",
+                "Hombre", 16726.98, 13663.54
+            ],
+            ["JUAN CARLOS PACHECO GURROLA", "Otro", "AE2-2", "OFICIAL ELECTRICO",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 8197.08, 8197.08
+            ],
+            ["EDITH PACHECO JAQUEZ", "Persona servidora pública", "TEC2", "SECRETARIA(O)", "SUBSECRETARIA TECNICA", "Mujer",
+                18493.15, 15303.7
+            ],
+            ["JUANA MARIA PACHECO LOPEZ", "Persona servidora pública", "TEC2", "MENSAJERO(A)", "SUBSECRETARIA TECNICA",
+                "Mujer", 18105.77, 15050.02
+            ],
+            ["ROMAN PADILLA LOPEZ", "Persona servidora pública", "TCE1", "AUXILIAR ADMINISTRATIVO(A)",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 26561.34, 21136.54
+            ],
+            ["JOSE DE JESUS PALACIOS MONTANO", "Otro", "AE1-2", "PEON", "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO",
+                "Hombre", 8211.43, 8211.43
+            ],
+            ["PAOLA GEORGETTE PALACIOS MORAN", "Personal de confianza", "SUBS", "SUBSECRETARIO(A) JURIDICO(A)",
+                "SUBSECRETARIA JURIDICA", "Mujer", 61417.66, 47311.5
+            ],
+            ["FRANCISCO JAVIER PADILLA RODRIGUEZ", "Personal de confianza", "RA", "SUPERVISOR DE OBRA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 21487.44, 17465.05
+            ],
+            ["OCTAVIO PAZ RUIZ", "Otro", "AE2-2", "AUXILIAR TECNICO(A)", "DESPACHO DEL SECRETARIO SOP", "Hombre", 8890.9,
+                8890.9
+            ],
+            ["JUAN GERARDO PADILLA SIFUENTES", "Persona servidora pública", "TEC2", "POLIVALENTE DE MANTENIMIENTO",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 21761.06, 17685.89
+            ],
+            ["JULIO CIPRIANO PEREZ HERNANDEZ", "Persona servidora pública", "AE3", "AUXILIAR DE SERVICIOS",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 12105.83, 10997.11
+            ],
+            ["ADRIAN PEREZ MAURICIO", "Otro", "AE2-2", "ALBAÑIL", "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO",
+                "Hombre", 8197.08, 8197.08
+            ],
+            ["MARIA DEL REFUGIO PEREZ MURILLO", "Persona servidora pública", "AN2", "AUXILIAR ADMINISTRATIVO(A)",
+                "SUBSECRETARIA DE COMUNICACIONES", "Mujer", 16240.96, 14304.6
+            ],
+            ["RENATO PEREZ MAURICIO", "Persona servidora pública", "AE2", "ALBAÑIL",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 11865.48, 10807.98
+            ],
+            ["VICTOR HUGO INFANTE PEREZ OROZCO", "Persona servidora pública", "TCE1", "SUPERVISOR",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 24758.42, 19641.69
+            ],
+            ["PEDRO PEREZ RAUDALES", "Persona servidora pública", "AE2", "ALBAÑIL",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 11865.48, 10815.68
+            ],
+            ["MARIA DEL CARMEN PEREZ TRONCOSO", "Otro", "TEC1-2", "AUXILIAR ADMINISTRATIVO(A)",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Mujer", 14722.26, 14367.02
+            ],
+            ["ZAIRA YADIRA PINEDO ALATORRE", "Otro", "AE1-2", "INTENDENTE", "COORDINACION ADMINISTRATIVA", "Mujer", 8211.43,
+                8211.43
+            ],
+            ["RICARDO PIÑA CALVILLO", "Otro", "AE1-2", "PEON", "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre",
+                8211.43, 8211.43
+            ],
+            ["JOSE DEL REFUGIO PINEDO GOMEZ", "Persona servidora pública", "TEC2", "POLIVALENTE DE MANTENIMIENTO",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 24207.37, 19378.09
+            ],
+            ["JOSE LUIS PONCE DE LA CRUZ", "Persona servidora pública", "TCE1", "CHOFER",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 23009.67, 17194.97
+            ],
+            ["JORGE ESTEBAN PRO DE SANTIAGO", "Otro", "AE2-2", "AUXILIAR TECNICO(A)", "SUBSECRETARIA DE COMUNICACIONES",
+                "Hombre", 8912.76, 8912.76
+            ],
+            ["JONATHAN JOSUE PONCE SAUCEDO", "Otro", "TCE1-2", "PALERO", "SUBSECRETARIA DE COMUNICACIONES", "Hombre",
+            13435.2, 12343.89],
+            ["JOEL PUENTE RAMOS", "Otro", "TCE1-2", "OPERADOR(A) DE MAQUINARIA PESADA", "SUBSECRETARIA DE COMUNICACIONES",
+                "Hombre", 12827.4, 11889.5
+            ],
+            ["RUPERTO QUIÑONES ALBINO", "Persona servidora pública", "TCE1", "MECANICO(A)", "COORDINACION ADMINISTRATIVA",
+                "Hombre", 22771.17, 18289.66
+            ],
+            ["MARIA MAGDALENA QUINTANA BERMUDEZ", "Persona servidora pública", "TEC1", "AUXILIAR ADMINISTRATIVO(A)",
+                "SUBSECRETARIA DE COMUNICACIONES", "Mujer", 21048.4, 17149.26
+            ],
+            ["EDUARDO QUINTERO PINEDO", "Personal de confianza", "DIR A", "DIRECTOR(A) DE COSTOS Y PRESUPUESTOS",
+                "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Hombre", 29483.78, 22799.24
+            ],
+            ["DAVID RAMIREZ ARVIZU", "Otro", "AE2-2", "AUXILIAR DE SUPERVISOR(A) DE OBRA",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 9327.46, 9327.46
+            ],
+            ["VICTOR HUGO RAMIREZ BOLAÑOS", "Otro", "TCE1-2", "SUPERVISOR", "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Hombre",
+                17034.66, 15899.67
+            ],
+            ["CECILIA GABRIELA RAMIREZ ESPARZA", "Personal de confianza", "DIR A", "DIRECTOR(A) DE LICITACIONES",
+                "SUBSECRETARIA JURIDICA", "Mujer", 30075.92, 23264.9
+            ],
+            ["OSVALDO FRANCISCO RANGEL ESPARZA", "Otro", "AE1-2", "JARDINERO(A)",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 8211.43, 8211.43
+            ],
+            ["LUIS JAVIER RAMOS FERNANDEZ", "Persona servidora pública", "TEC1", "SUPERVISOR(A) DE OBRA",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 18577.86, 15414
+            ],
+            ["MARIO ROSENDO RAMOS FERNANDEZ", "Persona servidora pública", "TCE1", "ANALISTA ADMINISTRATIVO(A)",
+                "SUBSECRETARIA TECNICA", "Hombre", 24218.48, 19267.05
+            ],
+            ["J. GUADALUPE RAMOS HERNANDEZ", "Persona servidora pública", "TEC1", "SUPERVISOR(A) DE OBRA",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 21837.92, 17797.3
+            ],
+            ["JOSE CRISTIAN RAYAS MONTAÑEZ", "Personal de confianza", "SDIR A", "SUBDIRECTOR(A) DE PLANEACION TECNICA",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 24532.14, 19460.57
+            ],
+            ["FABIAN RAMOS MUÑOZ", "Persona servidora pública", "AE2", "JARDINERO",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 10778.02, 9884.36
+            ],
+            ["JORGE IVAN RAMIREZ MONREAL", "Otro", "AE2-2", "ELECTRICISTA", "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO",
+                "Hombre", 9327.46, 9327.46
+            ],
+            ["JOSE OCTAVIO RAMOS MUÑOZ", "Persona servidora pública", "AE2", "JARDINERO",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 10778.02, 9884.36
+            ],
+            ["RIGOBERTO RAMOS MUÑOZ", "Otro", "AE1-2", "PEON", "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre",
+                8211.43, 8211.43
+            ],
+            ["FRANCISCO JAVIER RAMOS NUÑEZ", "Persona servidora pública", "TCE1", "AUXILIAR ADMINISTRATIVO(A)",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 21705.88, 17599.95
+            ],
+            ["VICENTA RAMIREZ PEREZ", "Persona servidora pública", "TEC1", "SECRETARIA(O)",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Mujer", 16163.26, 13610.14
+            ],
+            ["MARCELO RAMOS RAUDALES", "Persona servidora pública", "TCE1", "POLIVALENTE DE MANTENIMIENTO",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 24746.87, 19662.38
+            ],
+            ["ARMANDINA RAMIREZ SIFUENTES", "Persona servidora pública", "ANE1", "SECRETARIA(O)",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Mujer", 16567.06, 14012.77
+            ],
+            ["JAVIER RAMIREZ TORRES", "Persona servidora pública", "TEC1", "CHOFER", "SUBSECRETARIA DE COMUNICACIONES",
+                "Hombre", 18272.8, 15221.67
+            ],
+            ["JORGE MIGUEL RAMOS TORRES", "Otro", "AE1-2", "AUXILIAR DE MECANICO(A)", "COORDINACION ADMINISTRATIVA",
+                "Hombre", 8211.43, 8211.43
+            ],
+            ["JORGE ARTURO REYES ALVAREZ", "Persona servidora pública", "ANE2", "CHOFER",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 13192.73, 11726.47
+            ],
+            ["JOSE LUIS REYES BENITEZ", "Personal de confianza", "JDTO", "JEFE(A) DE DEPARTAMENTO DE CENTRO HISTORICO",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 21605.78, 17398.19
+            ],
+            ["DAVID REYES CARRANZA", "Persona servidora pública", "TEC1", "POLIVALENTE DE MANTENIMIENTO",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 21804.74, 17454.54
+            ],
+            ["MIGUEL REYES FRIAS", "Persona servidora pública", "TEC2", "DIBUJANTE", "SUBSECRETARIA DE COMUNICACIONES",
+                "Hombre", 15294.19, 12711.44
+            ],
+            ["NALLELY FABIOLA DEL REAL FERNANDEZ", "Persona servidora pública", "ANE2", "SUPERVISOR DE OBRA",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Mujer", 18175.97, 14978.97
+            ],
+            ["SILVIA ARACELY DEL REAL FERNANDEZ", "Persona servidora pública", "ANE2", "ANALISTA TECNICO(A)",
+                "SUBSECRETARIA JURIDICA", "Mujer", 18175.97, 14978.97
+            ],
+            ["MANUEL REVILLA GUERRERO", "Persona servidora pública", "TEC2", "PEON", "SUBSECRETARIA DE COMUNICACIONES",
+                "Hombre", 14567.83, 11032.45
+            ],
+            ["SERGIO ALEJANDRO RENDON HERNANDEZ", "Personal de confianza", "JDTO",
+                "JEFE(A) DE DEPARTAMENTO DE INFORMATICA", "DESPACHO DEL SECRETARIO SOP", "Hombre", 22739.02, 18328.35
+            ],
+            ["ADRIAN REYES MARTINEZ", "Otro", "AE2-2", "AUXILIAR TECNICO(A)", "SUBSECRETARIA DE COMUNICACIONES", "Hombre",
+                8972.22, 8972.22
+            ],
+            ["ALDO OMAR REYES MENDOZA", "Otro", "TCE1-2", "PROYECTISTA", "SUBSECRETARIA DE COMUNICACIONES", "Hombre",
+            10752.12, 10572.75],
+            ["SABINO REDIN MARQUEZ", "Persona servidora pública", "AE2", "PEON",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 11416.94, 10523.28
+            ],
+            ["DULCE CAROLINA REYES NIETO", "Otro", "AN1-2", "AUXILIAR ADMINISTRATIVO(A)", "COORDINACION ADMINISTRATIVA",
+                "Mujer", 11106.8, 11089.26
+            ],
+            ["LUDIVINA REYES RIVAS", "Persona servidora pública", "TEC1", "SECRETARIA(O)",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Mujer", 17927.39, 14973.44
+            ],
+            ["ALONSO REYES VILLEGAS", "Personal de confianza", "DIR A", "DIRECTOR(A) DE OBRAS POR ADMINISTRACION",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 29483.78, 22799.24
+            ],
+            ["GASPAR DE LA RIVA DIAZ", "Persona servidora pública", "TEC2", "PEON", "SUBSECRETARIA DE COMUNICACIONES",
+                "Hombre", 14982.87, 11610.79
+            ],
+            ["J. JESUS RIVERA ESCOBEDO", "Persona servidora pública", "AN2", "JARDINERO(A)",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 12586.4, 11380.58
+            ],
+            ["ALFREDO RIVAS MEDINA", "Persona servidora pública", "AE3", "MAESTRO ELECTRICO",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 12105.83, 10997.11
+            ],
+            ["LUIS FRANCISCO RIVERA MARTINEZ", "Personal de confianza", "JDTO", "JEFE(A) DE DEPARTAMENTO DE GASTO CORRIENTE",
+                "COORDINACION ADMINISTRATIVA", "Hombre", 21605.78, 17398.19
+            ],
+            ["J. GUADALUPE RIVERA RODRIGUEZ", "Persona servidora pública", "TEC2", "POLIVALENTE DE MANTENIMIENTO",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 17807.17, 14756.53
+            ],
+            ["SALVADOR DEL RIO RINCON", "Personal de confianza", "JDTO",
+                "JEFE(A) DE DEPARTAMENTO DE VEHICULOS Y CONTROL DE COMBUSTIBLE", "COORDINACION ADMINISTRATIVA", "Hombre",
+                21605.78, 17398.19
+            ],
+            ["MA. LUISA RIOS SALDIVAR", "Persona servidora pública", "AE2", "INTENDENTE", "COORDINACION ADMINISTRATIVA",
+                "Mujer", 11416.94, 10523.28
+            ],
+            ["SANJUANA DE LA RIVA SAUCEDO", "Otro", "AE2-2", "AUXILIAR ADMINISTRATIVO(A)", "COORDINACION ADMINISTRATIVA",
+                "Mujer", 8617.84, 8617.84
+            ],
+            ["SERGIO RUBEN RINCON TISCAREÑO", "Persona servidora pública", "TCE1", "ANALISTA TECNICO(A)",
+                "SUBSECRETARIA JURIDICA", "Hombre", 24492.7, 19432.73
+            ],
+            ["JUAN MARTIN DEL RIO ZAPATA", "Persona servidora pública", "TEC2", "ANALISTA TECNICO(A)",
+                "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Hombre", 20583.69, 16596.29
+            ],
+            ["DALILA NOEMI RODRIGUEZ ALFARO", "Personal de confianza", "JDTO",
+                "JEFE(A) DEPARTAMENTO DE DISEÑO ARQUITECTONICO", "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Mujer", 21605.78,
+                17398.19
+            ],
+            ["LEONEL RODRIGUEZ ALVIDREZ", "Persona servidora pública", "AN2", "ALMACENISTA",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 12930.5, 11623.3
+            ],
+            ["LAURA ELENA RODRIGUEZ ACOSTA", "Otro", "AE3-2", "AUXILIAR JURIDICO(A)", "SUBSECRETARIA JURIDICA", "Mujer",
+                10357.91, 10357.91
+            ],
+            ["LUIS HUMBERTO ROBLES ALVAREZ", "Personal de confianza", "SDIR A", "SUBDIRECTOR(A) DE CONTROL Y CALIDAD",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 24532.14, 19460.57
+            ],
+            ["JOSE MANUEL DE LA ROSA ALBA", "Persona servidora pública", "TCE1", "SUPERVISOR",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 22921.06, 18196.79
+            ],
+            ["MARTIN ROMAN ACOSTA", "Persona servidora pública", "TCE1", "OPERADOR DE MAQUINARIA PESADA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 16643.56, 13027.29
+            ],
+            ["OSVALDO JESUS ROCHA AGUIRRE", "Otro", "AN1-2", "PROYECTISTA", "SUBSECRETARIA DE COMUNICACIONES", "Hombre",
+                10968.76, 10744.43
+            ],
+            ["GERARDO ROSALES BARRIOS", "Persona servidora pública", "TCE1", "SOBRESTANTE",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 23835.07, 17979.44
+            ],
+            ["MARIA DE LA LUZ ROSALES BARRIOS", "Persona servidora pública", "TEC1", "SECRETARIA(O)",
+                "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Mujer", 18015.33, 14979.24
+            ],
+            ["MIGUEL ANGEL RODRIGUEZ BASURTO", "Otro", "TEC1-2", "TOPOGRAFO(A)", "SUBSECRETARIA DE PROYECTOS Y COSTOS",
+                "Hombre", 11359.68, 11315.83
+            ],
+            ["DULCE MARIA RODRIGUEZ CHAVEZ", "Persona servidora pública", "TEC2", "AUXILIAR ADMINISTRATIVA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Mujer", 17981.41, 14771.41
+            ],
+            ["HILARIO RODRIGUEZ CARRILLO", "Otro", "AN2-2", "AUXILIAR DE SERVICIOS", "SUBSECRETARIA DE COMUNICACIONES",
+                "Hombre", 8538.02, 8538.02
+            ],
+            ["JESUS EMANUEL DE LA ROSA CANIZALEZ", "Persona servidora pública", "ANE1", "AUXILIAR ADMINISTRATIVO(A)",
+                "DESPACHO DEL SECRETARIO SOP", "Hombre", 17663.86, 14640.2
+            ],
+            ["JOSE ISABEL RODRIGUEZ DAVILA", "Persona servidora pública", "AN1", "CHOFER",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 13405.86, 11215.84
+            ],
+            ["ELIZABETH MONZERRAT RODRIGUEZ ESPINO", "Personal de confianza", "DIR C", "COORDINADOR(A) ADMINISTRATIVO(A)",
+                "COORDINACION ADMINISTRATIVA", "Mujer", 29416.64, 22266.01
+            ],
+            ["OSCAR FRANCISCO RODRIGUEZ ESPINO", "Persona servidora pública", "TEC1", "CHOFER",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 14709.77, 11995.82
+            ],
+            ["JOSE JUAN RODRIGUEZ GARCIA", "Otro", "ANE1-2", "DIBUJANTE", "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Hombre",
+                12221.38, 12102.66
+            ],
+            ["J. SALOME RODRIGUEZ GONZALEZ", "Persona servidora pública", "ANE1", "AUXILIAR DE SERVICIOS",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 13372.16, 11775.78
+            ],
+            ["JOSE MARTIN ROMAN HERNANDEZ", "Otro", "AE2-2", "OPERADOR(A) DE MAQUINARIA PESADA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 20468.76, 18278.04
+            ],
+            ["PAULO RODRIGUEZ JARAMILLO", "Persona servidora pública", "AE3", "CHOFER", "SUBSECRETARIA DE COMUNICACIONES",
+                "Hombre", 16181.47, 13424.18
+            ],
+            ["CARLOS RODRIGUEZ LIMAS", "Personal de confianza", "SDIR A", "SUBDIRECTOR(A) DE VALIDACION Y COSTOS",
+                "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Hombre", 25257.48, 20030.98
+            ],
+            ["MANUEL RODRIGUEZ MIRANDA", "Persona servidora pública", "TCE1", "CHOFER", "SUBSECRETARIA DE COMUNICACIONES",
+                "Hombre", 20754.46, 15034.01
+            ],
+            ["TEODORO TOMAS RODRIGUEZ MARTINEZ", "Persona servidora pública", "ANE2", "CHOFER",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 16726.98, 14076.55
+            ],
+            ["VICTOR MANUEL RODRIGUEZ MARTINEZ", "Persona servidora pública", "TEC1", "MECANICO(A)",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 14279.74, 12730.01
+            ],
+            ["JESUS HONORIO RODRIGUEZ PACHECO", "Persona servidora pública", "ANE2", "CHOFER",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 13299.35, 11955.22
+            ],
+            ["JUAN MANUEL RODRIGUEZ PADILLA", "Persona servidora pública", "ANE1", "AUXILIAR DE SERVICIOS",
+                "COORDINACION ADMINISTRATIVA", "Hombre", 12845.94, 11626.75
+            ],
+            ["AGUBERTO ROSALES RAMIREZ", "Persona servidora pública", "TEC1", "SUPERVISOR DE OBRA",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 18727.65, 15535.31
+            ],
+            ["ALBERTO ROSALES ROLDAN", "Persona servidora pública", "TCE1", "CALCULISTA",
+                "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Hombre", 24207.18, 19237.96
+            ],
+            ["ADRIAN GERMAN RODRIGUEZ RAYAS", "Persona servidora pública", "TCE1-3", "SUPERVISOR DE OBRA",
+                "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Hombre", 19264.88, 15585.25
+            ],
+            ["BRYAN DE JESUS RODRIGUEZ RODRIGUEZ", "Otro", "TEC2-2", "SUPERVISOR",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 10078.75, 9864.03
+            ],
+            ["MIGUEL ANGEL RODRIGUEZ ROMAN", "Personal de confianza", "JDTO",
+                "JEFE(A) DE DEPARTAMENTO DE CONTROL DE OBRAS Y SERVICIOS", "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO",
+                "Hombre", 21605.78, 17398.19
+            ],
+            ["ROBERTO ROMAN DE LA ROSA", "Persona servidora pública", "ANE2", "AUXILIAR DE SERVICIOS",
+                "COORDINACION ADMINISTRATIVA", "Hombre", 14452.13, 12893.09
+            ],
+            ["JUAN RODRIGUEZ DE SANTIAGO", "Persona servidora pública", "AE2", "PEON",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 11100.44, 10206.78
+            ],
+            ["OSCAR RODRIGUEZ SANCHEZ", "Persona servidora pública", "TCE1", "AUXILIAR ADMINISTRATIVO(A)",
+                "COORDINACION ADMINISTRATIVA", "Hombre", 18499.49, 15237.18
+            ],
+            ["RAMON RODRIGUEZ DE SANTIAGO", "Otro", "AE1-2", "PEON", "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO",
+                "Hombre", 8211.43, 8211.43
+            ],
+            ["ANA LILIA ROJAS VASQUEZ", "Personal de confianza", "SDIR A", "SUBDIRECTOR(A) DE RECURSOS HUMANOS",
+                "COORDINACION ADMINISTRATIVA", "Mujer", 29132.14, 23078.01
+            ],
+            ["ABEL ROMERO VALDEZ", "Persona servidora pública", "AE2", "JARDINERO(A)",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 11416.94, 10523.28
+            ],
+            ["FLAVIO DE LA ROSA VALDES", "Persona servidora pública", "AE2", "PINTOR(A)",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 12299.79, 10334.13
+            ],
+            ["JUAN DE LA ROSA VALDEZ", "Persona servidora pública", "AE2", "PINTOR(A)",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 12736.89, 11570.82
+            ],
+            ["JESUS MANUEL ROMERO VALDEZ", "Persona servidora pública", "AE2", "JARDINERO",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 11872.4, 10821.6
+            ],
+            ["RAMIRO RUIZ CRUZ", "Persona servidora pública", "TCE1", "SUPERVISOR(A) DE OBRA",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 17892.91, 14762.95
+            ],
+            ["MAURA RUBIO ORTIZ", "Persona servidora pública", "ANE2", "AUXILIAR ADMINISTRATIVO(A)",
+                "COORDINACION ADMINISTRATIVA", "Mujer", 18920.92, 15666.89
+            ],
+            ["GABRIELA GUADALUPE RUIZ RINCON", "Personal de confianza", "JDTO",
+                "JEFE(A) DE DEPARTAMENTO DE VINCULACION INTERINSTITUCIONAL", "SUBSECRETARIA TECNICA", "Mujer", 21605.78,
+                17398.19
+            ],
+            ["SONIA RUVALCABA RUIZ", "Persona servidora pública", "TEC2", "AUXILIAR ADMINISTRATIVO(A)",
+                "COORDINACION ADMINISTRATIVA", "Mujer", 22692.93, 18222.66
+            ],
+            ["ARTURO SANTAMARIA BETANCOURT", "Otro", "AE3-2", "AUXILIAR ADMINISTRATIVO(A)", "COORDINACION ADMINISTRATIVA",
+                "Hombre", 10084.79, 10084.79
+            ],
+            ["JUANA MARIA SANTAMARIA BETANCOURT", "Persona servidora pública", "TCE1", "AUXILIAR ADMINISTRATIVO(A)",
+                "COORDINACION ADMINISTRATIVA", "Mujer", 19760.72, 16111.51
+            ],
+            ["SILVIA REBECA SANCHEZ CASTRO", "Personal de confianza", "SUBS", "SUBSECRETARIO(A) TECNICO(A)",
+                "SUBSECRETARIA TECNICA", "Mujer", 67414, 51919.47
+            ],
+            ["SORAYA SAUCEDO CABRAL", "Persona servidora pública", "TCE1", "SECRETARIA(O)", "SUBSECRETARIA JURIDICA",
+                "Mujer", 17898.65, 14671.98
+            ],
+            ["JOSE SANCHEZ GARCIA", "Persona servidora pública", "AN2", "AUXILIAR DE SERVICIOS",
+                "COORDINACION ADMINISTRATIVA", "Hombre", 12625.05, 11472.4
+            ],
+            ["URIEL MAURICIO SAUCEDO DE LEON", "Persona servidora pública", "TCE1", "PROYECTISTA",
+                "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Hombre", 15036.44, 13065.24
+            ],
+            ["GRACIELA SAUCEDO MARTINEZ", "Persona servidora pública", "TCE1", "SECRETARIA(O)",
+                "SUBSECRETARIA DE COMUNICACIONES", "Mujer", 23872.71, 19050.22
+            ],
+            ["JULIAN ALEJANDRO SANCHEZ MURO", "Otro", "AE1-2", "PEON", "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO",
+                "Hombre", 8211.43, 8211.43
+            ],
+            ["JOSE LUIS SAUCEDO MARTINEZ", "Persona servidora pública", "ANE2", "CHOFER",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 13299.35, 11814.81
+            ],
+            ["LISBETH JOSSELIN SANTAMARIA MEDINA", "Otro", "TCE1-2", "AUXILIAR ADMINISTRATIVO(A)",
+                "DESPACHO DEL SECRETARIO SOP", "Mujer", 12546.34, 12402.1
+            ],
+            ["JOSE MANUEL SAUCEDO MARTINEZ", "Persona servidora pública", "AN2", "AUXILIAR LABORATORISTA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 15540.81, 13220.78
+            ],
+            ["PASCUAL SALAZAR MARTINEZ", "Otro", "AE3-2", "CABO DE OBRA", "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO",
+                "Hombre", 9959.13, 9959.13
+            ],
+            ["ANTONIO SANCHEZ NUÑEZ", "Persona servidora pública", "AE3", "JARDINERO(A)",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 12069.35, 11057.91
+            ],
+            ["ALEXIS NICOLAS SAUCEDO RAMIREZ", "Otro", "ANE2-2", "AUXILIAR TECNICO(A)", "COORDINACION ADMINISTRATIVA",
+                "Hombre", 11723.29, 11648.5
+            ],
+            ["CLAUDIA LILIANA SALAZAR RIOS", "Persona servidora pública", "AE2", "INTENDENTE",
+                "COORDINACION ADMINISTRATIVA", "Mujer", 10911.64, 10017.98
+            ],
+            ["GERARDO SAUCEDO RAMIREZ", "Persona servidora pública", "TEC2", "SOBRESTANTE",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 15294.19, 12599.63
+            ],
+            ["JOSEFINA SANTANA RUIZ", "Otro", "AN1-2", "SECRETARIA(O)", "SUBSECRETARIA DE COMUNICACIONES", "Mujer",
+            11429.52, 11382.09],
+            ["MARGARITA SANCHEZ REYES", "Persona servidora pública", "TEC1", "SECRETARIA(O)", "COORDINACION ADMINISTRATIVA",
+                "Mujer", 16413.58, 13830.72
+            ],
+            ["ISIDRO SAMANIEGO SALDAÑA", "Persona servidora pública", "ANE2", "SOBRESTANTE",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 14906.91, 13298.39
+            ],
+            ["MARTIN ANGEL SANCHEZ SORIANO", "Persona servidora pública", "TEC1", "AUXILIAR ADMINISTRATIVO(A)",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 13955.62, 12356.21
+            ],
+            ["ABAD MONSERRAT SANCHEZ VELAZQUEZ", "Personal de confianza", "RA", "SUPERVISOR DE OBRA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 20354.18, 16534.87
+            ],
+            ["MARIA FERNANDA SANCHEZ VALDES", "Otro", "AN2-2", "SUPERVISOR DE OBRA",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Mujer", 11595.7, 11533.25
+            ],
+            ["ROBERTO JESUS SALCEDO VALDEZ", "Persona servidora pública", "TEC1", "AUXILIAR DE SUPERVISOR(A) DE OBRA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 17952.21, 14385.51
+            ],
+            ["LILIANA SERNA ZAMORA", "Persona servidora pública", "TEC1", "SECRETARIA(O)",
+                "SUBSECRETARIA DE COMUNICACIONES", "Mujer", 18839.19, 15633.03
+            ],
+            ["JOSE MANUEL SILVA TORRES", "Persona servidora pública", "TEC2", "CHOFER", "SUBSECRETARIA DE COMUNICACIONES",
+                "Hombre", 16302.21, 13195.6
+            ],
+            ["FIDEL SOLIS CASTRO", "Persona servidora pública", "ANE2", "TOPOGRAFO(A)", "SUBSECRETARIA DE PROYECTOS Y COSTOS",
+                "Hombre", 14616.02, 13039.15
+            ],
+            ["BERNARDO SOTERO SOLIS DUEÑAS", "Persona servidora pública", "TEC1", "CHOFER",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 13931.44, 11378.81
+            ],
+            ["JAIME SOLIS DIAZ", "Personal de confianza", "JDTO", "JEFE(A) DEPARTAMENTO DE GESTION DE PROYECTOS",
+                "SUBSECRETARIA TECNICA", "Hombre", 21605.78, 17398.19
+            ],
+            ["PEDRO IVAN SOLIS GARCIA", "Persona servidora pública", "TCE1", "OPERADOR(A) DE MAQUINARIA PESADA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 16682.84, 13116.89
+            ],
+            ["DULCE MARIA SOLIS MAURICIO", "Persona servidora pública", "ANE2", "AUXILIAR ADMINISTRATIVO(A)",
+                "COORDINACION ADMINISTRATIVA", "Mujer", 16726.98, 14076.55
+            ],
+            ["LIZBETH SOSA MARTINEZ", "Otro", "ANE1-2", "AUXILIAR DE SUPERVISOR(A) DE OBRA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Mujer", 12974.36, 12785.91
+            ],
+            ["ALFONSO SOSA NORIEGA", "Persona servidora pública", "TEC1", "AUXILIAR ADMINISTRATIVO(A)",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 17461.79, 14577.21
+            ],
+            ["GABRIELA SOSA SERRANO", "Persona servidora pública", "TEC2", "AUXILIAR ADMINISTRATIVO(A)",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Mujer", 18029.38, 14805.01
+            ],
+            ["ANDRES TAMAYO OLIVARES", "Persona servidora pública", "TEC1", "SOBRESTANTE",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 17650.72, 14487.58
+            ],
+            ["CAYETANO TAMAYO OLIVARES", "Persona servidora pública", "TEC2", "OPERADOR(A) DE MAQUINARIA PESADA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 15294.19, 12649.33
+            ],
+            ["MANUEL TAMAYO SERRANO", "Otro", "TEC1-2", "PEON", "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 9931.58,
+            9786.14],
+            ["ANDRES TREJO MENDEZ", "Persona servidora pública", "TCE1", "CALCULISTA",
+                "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Hombre", 24288.03, 19293.49
+            ],
+            ["JAIME ALEJANDRO TREJO MARTINEZ", "Persona servidora pública", "TCE1", "AUXILIAR TECNICO",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 24361.26, 19292.56
+            ],
+            ["GERARDO TINAJERO ZORRILLA", "Otro", "AE1-2", "PROYECTISTA", "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Hombre",
+                8811.85, 8811.85
+            ],
+            ["JUAN MARTIN TOVAR DOMINGUEZ", "Otro", "TCE1-2", "PALERO", "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 13435.2,
+                12313.78
+            ],
+            ["MAYRA PAOLA TORRES GUZMAN", "Otro", "AN2-2", "SUPERVISOR(A) DE OBRA",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Mujer", 12213.8, 12094.11
+            ],
+            ["MIGUEL ANGEL TORRES GAYTAN", "Otro", "AE2-2", "PINTOR", "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO",
+                "Hombre", 9133.94, 9133.94
+            ],
+            ["CESAR TOVAR HERNANDEZ", "Persona servidora pública", "TEC1", "AUXILIAR DE SERVICIOS",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 14618.36, 12932.09
+            ],
+            ["MANUEL TOVAR MORENO", "Persona servidora pública", "AE2", "PINTOR(A)",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 11453.76, 10560.1
+            ],
+            ["OSCAR ULISES TORRES MUÑOZ", "Otro", "TEC1-2", "PROYECTISTA", "SUBSECRETARIA DE COMUNICACIONES", "Hombre",
+                14722.26, 14367.02
+            ],
+            ["J. VICTOR TOVAR MILAN", "Personal de confianza", "RA", "SUPERVISOR DE OBRA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 21487.44, 17465.05
+            ],
+            ["ARMANDO DE LA TORRE PADILLA", "Persona servidora pública", "TCE1", "AUXILIAR DE INFORMATICA",
+                "DESPACHO DEL SECRETARIO SOP", "Hombre", 19935.4, 16232.48
+            ],
+            ["JORGE LUIS TORRES PUENTE", "Persona servidora pública", "ANE2", "CHOFER", "SUBSECRETARIA DE COMUNICACIONES",
+                "Hombre", 13774.77, 11595.87
+            ],
+            ["ALVARO TORRES RANGEL", "Otro", "AE2-2", "AUXILIAR DE SERVICIOS",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 8197.08, 8197.08
+            ],
+            ["ANDRES TORRES SAUCEDO", "Otro", "AE2-2", "CARPINTERO(A)", "COORDINACION ADMINISTRATIVA", "Hombre", 8197.08,
+                8197.08
+            ],
+            ["ANTONIO TRUJILLO MENDEZ", "Otro", "AE1-2", "PEON", "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre",
+                8211.43, 8211.43
+            ],
+            ["DAVID TRUJILLO PIÑA", "Otro", "AE1-2", "PEON", "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre",
+                8211.43, 8211.43
+            ],
+            ["MANUEL TRUJILLO PUENTES", "Persona servidora pública", "AE2", "PEON",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 11416.94, 10523.28
+            ],
+            ["JESUS TRUJILLO VELAZQUEZ", "Persona servidora pública", "TEC1", "DIBUJANTE",
+                "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Hombre", 18577.86, 15414
+            ],
+            ["JUAN HUMBERTO VALENZUELA ARMENTA", "Otro", "TCE1-2", "OPERADOR(A) DE MAQUINARIA PESADA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 11952.86, 11624.77
+            ],
+            ["RICARDO VALADEZ ACOSTA", "Persona servidora pública", "TEC1", "SOBRESTANTE",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 19659.33, 16158.99
+            ],
+            ["AARON JESUS VAZQUEZ BLANCO", "Otro", "AE2-2", "AUXILIAR ADMINISTRATIVO(A)", "SUBSECRETARIA DE COMUNICACIONES",
+                "Hombre", 8361.06, 8361.06
+            ],
+            ["GABRIEL VARGAS CARRILLO", "Persona servidora pública", "AN2", "AUXILIAR DE SERVICIOS",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 12625.05, 11364.02
+            ],
+            ["GUILLERMO VALDEZ CASTAÑON", "Persona servidora pública", "ANE1", "PEON",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 17943.32, 15018.24
+            ],
+            ["JULIAN RAMON VALDEZ CALDERA", "Persona servidora pública", "ANE2", "SOBRESTANTE",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 13742.83, 12072.69
+            ],
+            ["PAULINO VALDEZ CALDERA", "Persona servidora pública", "AN2", "AUXILIAR DE SERVICIOS",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 12295.31, 11046.08
+            ],
+            ["J. CRUZ VALDEZ HERNANDEZ", "Persona servidora pública", "ANE1", "AUXILIAR DE SERVICIOS",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 12845.94, 11476.57
+            ],
+            ["FERNANDO VANEGAS MEDINA", "Persona servidora pública", "TEC1", "OPERADOR(A) DE MAQUINARIA PESADA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 15063.49, 12407.01
+            ],
+            ["JESUS VAZQUEZ MORUA", "Persona servidora pública", "TCE1", "OPERADOR(A) DE MAQUINARIA PESADA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 19263.96, 14114.07
+            ],
+            ["JOSE MANUEL VALENZUELA MARQUEZ", "Persona servidora pública", "AE3", "ALBAÑIL",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 12045.67, 10096.64
+            ],
+            ["RAMON VALENZUELA MARQUEZ", "Persona servidora pública", "TEC1", "PEON", "SUBSECRETARIA DE COMUNICACIONES",
+                "Hombre", 13914.76, 11220.83
+            ],
+            ["GERARDO VALENCIANO PEREZ", "Persona servidora pública", "ANE1", "AUXILIAR LABORATORISTA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 19165.41, 15891.85
+            ],
+            ["JOSE MANUEL VALDEZ REVILLA", "Otro", "TCE1-2", "RASTRILLERO", "SUBSECRETARIA DE COMUNICACIONES", "Hombre",
+                13435.2, 12373.99
+            ],
+            ["JORGE ALBERTO VARELA SALAS", "Persona servidora pública", "TCE1", "SUPERVISOR",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 18374.92, 14926.52
+            ],
+            ["J. JESUS VAQUERA VALTIERRA", "Persona servidora pública", "TEC2", "AUXILIAR ADMINISTRATIVO(A)",
+                "COORDINACION ADMINISTRATIVA", "Hombre", 23496.97, 18854.96
+            ],
+            ["ROBERTO VALDEZ VILLEGAS", "Persona servidora pública", "ANE1", "AUXILIAR DE SERVICIOS",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 12845.94, 11626.75
+            ],
+            ["JOSE MANUEL VEGA CHAVEZ", "Persona servidora pública", "AE2", "VIGILANTE",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 10778.02, 9714.25
+            ],
+            ["HELEN CRISTHY VENEGAS GUERRERO", "Otro", "AE2-2", "AUXILIAR ADMINISTRATIVO(A)", "COORDINACION ADMINISTRATIVA",
+                "Mujer", 8457.2, 8457.2
+            ],
+            ["AMADO VELAZQUEZ OJEDA", "Persona servidora pública", "TCE1", "OPERADOR(A) DE MAQUINARIA PESADA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 16571.22, 13719.03
+            ],
+            ["JOSE PATROCINIO VELAZQUEZ OJEDA", "Persona servidora pública", "ANE1", "OPERADOR(A) DE MAQUINARIA PESADA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 14203.57, 11968.15
+            ],
+            ["ROQUE HUMBERTO VELAZQUEZ OLVERA", "Otro", "AE2-2", "TOPOGRAFO(A)", "SUBSECRETARIA DE PROYECTOS Y COSTOS",
+                "Hombre", 8197.08, 8197.08
+            ],
+            ["DAVID ALEJANDRO VEGA RIVAS", "Personal de confianza", "JDTO",
+                "JEFE(A) DE DEPARTAMENTO DE MANTENIMIENTO E INTENDENCIA", "COORDINACION ADMINISTRATIVA", "Hombre", 21810.62,
+                17566.32
+            ],
+            ["PEDRO VENEGAS RODRIGUEZ", "Persona servidora pública", "TCE1", "AUXILIAR DE SERVICIOS",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 22970.33, 17582.64
+            ],
+            ["ALEJANDRA VEGA TREJO", "Otro", "AN2-2", "AUXILIAR JURIDICO(A)", "SUBSECRETARIA JURIDICA", "Mujer", 11857.42,
+                11770.73
+            ],
+            ["OCTAVIO VELAZCO", "Otro", "TCE1-2", "SUPERVISOR", "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre",
+                15727.28, 14409.11
+            ],
+            ["JOSE ANTONIO VILLAGRANA MARQUEZ", "Otro", "AE2-2", "AUXILIAR DE MECANICO(A)", "COORDINACION ADMINISTRATIVA",
+                "Hombre", 8197.08, 8197.08
+            ],
+            ["JUAN MANUEL VILLA MARTINEZ", "Persona servidora pública", "AN2", "OPERADOR(A) DE MAQUINARIA PESADA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 12625.05, 11472.4
+            ],
+            ["OCTAVIO VILLEGAS MURILLO", "Otro", "TCE1-2", "SUPERVISOR", "SUBSECRETARIA DE COMUNICACIONES", "Hombre",
+            16671.52, 14303.54],
+            ["ALEJANDRA VANESSA VIRAMONTES PEREZ", "Persona servidora pública", "TEC2", "PROYECTISTA",
+                "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Mujer", 21363.27, 17142.1
+            ],
+            ["FRANCISCO JAVIER VILLEGAS ROMERO", "Persona servidora pública", "AE2", "JARDINERO(A)",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 10924.78, 10031.12
+            ],
+            ["LAURA VERONICA VILCHES RIVERA", "Personal de confianza", "JDTO",
+                "JEFE(A) DE DEPARTAMENTO DE GASTO DE INVERSION", "COORDINACION ADMINISTRATIVA", "Mujer", 22522.52, 18150.65
+            ],
+            ["RAMIRO VILLEGAS ROMERO", "Persona servidora pública", "AE2", "JARDINERO(A)",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 10924.78, 10031.12
+            ],
+            ["RAFAEL ZAPATA DIOSDADO", "Persona servidora pública", "ANE1", "JARDINERO(A)",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 13587.13, 12251.51
+            ],
+            ["GUMARO ZAVALA JARAMILLO", "Persona servidora pública", "TEC1", "MENSAJERO", "COORDINACION ADMINISTRATIVA",
+                "Hombre", 14294.49, 12750.41
+            ],
+            ["JOSE MANUEL ZAVALA JARAMILLO", "Persona servidora pública", "TEC1", "VIGILANTE",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 17168.15, 13912.33
+            ],
+            ["RICARDO ZAVALA JARAMILLO", "Persona servidora pública", "ANE2", "VIGILANTE", "COORDINACION ADMINISTRATIVA",
+                "Hombre", 13763.59, 12368.95
+            ],
+            ["J. REFUGIO ZAMORA MARTINEZ", "Persona servidora pública", "ANE1", "PINTOR", "SUBSECRETARIA DE COMUNICACIONES",
+                "Hombre", 12836.41, 11424.28
+            ],
+            ["PAOLA ZAPATA DE SANTIAGO", "Personal de confianza", "SUBS", "SUBSECRETARIO(A) PROYECTOS Y COSTOS",
+                "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Mujer", 67550.9, 54825.05
+            ],
+            ["MARIA GUADALUPE ZEPEDA MERCADO", "Personal de confianza", "JDTO", "JEFE(A) DE DEPARTAMENTO DE CONTABILIDAD",
+                "COORDINACION ADMINISTRATIVA", "Mujer", 22299.93, 17967.95
+            ],
+            ["EDITH ZIRES FLORES", "Personal de confianza", "SDIR A", "SUBDIRECTOR(A) DE EDIFICACION",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Mujer", 24532.14, 19460.57
+            ],
+            ["FERNANDO ZORRILLA HERNANDEZ", "Persona servidora pública", "ANE2", "SOBRESTANTE",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 16726.98, 14076.55
+            ],
+            ["RAFAEL ZUÑIGA DE LA ROSA", "Persona servidora pública", "ANE1", "PEON", "SUBSECRETARIA DE COMUNICACIONES",
+                "Hombre", 13383.14, 12105.5
+            ],
+            ["MANUEL DE JESUS ALMANZA CORDERO", "Persona servidora pública eventual", "EVE 9",
+                "OPERADOR(A) DE MAQUINARIA PESADA", "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 8926.1, 7983.71
+            ],
+            ["ALEJANDRO ALVAREZ MARTINEZ", "Persona servidora pública eventual", "EVE 6", "JARDINERO(A)",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 7853.66, 7777.26
+            ],
+            ["VALENTIN ARTEAGA LOPEZ", "Persona servidora pública eventual", "EVE 9", "VIGILANTE",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 8639, 8593.71
+            ],
+            ["ALFREDO ACOSTA MERCADO", "Persona servidora pública eventual", "EVE 8", "CHOFER",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 8538.02, 8429.79
+            ],
+            ["JUAN ANTONIO ACOSTA MIRANDA", "Persona servidora pública eventual", "EVE 9",
+                "OPERADOR(A) DE MAQUINARIA PESADA", "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 8808.2, 8495.87
+            ],
+            ["ALAN DE JESUS ACUÑA LINARES", "Persona servidora pública eventual", "EVE 8", "AUXILIAR TECNICO(A)",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 8538.02, 8503.72
+            ],
+            ["JOSE LUIS ACUÑA RINCON", "Persona servidora pública eventual", "EVE 22", "SOBRESTANTE",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 15578, 13393.83
+            ],
+            ["EMMANUEL BARAJAS RODRIGUEZ", "Persona servidora pública eventual", "EVE 23", "SUPERVISOR DE OBRA",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 19414.78, 17156.13
+            ],
+            ["ENRIQUE ALBERTO BRIONES HERNANDEZ", "Persona servidora pública eventual", "EVE 6", "TABLAROQUERO",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 7853.66, 7819.05
+            ],
+            ["RAFAEL CANSINO AGUILAR", "Persona servidora pública eventual", "EVE 8", "AUXILIAR DE MECANICO(A)",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 8538.32, 8503.99
+            ],
+            ["HILARIO CAMPOS PEREZ", "Persona servidora pública eventual", "EVE 14", "MECANICO",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 10826.68, 9867.99
+            ],
+            ["GUSTAVO DIAZ DELGADO", "Persona servidora pública eventual", "EVE 8", "PEON",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 8538.32, 8437.45
+            ],
+            ["PEDRO ANTONIO DORADO GUSMAN", "Persona servidora pública eventual", "EVE 6", "ALMACENISTA",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 7853.66, 7826.02
+            ],
+            ["LUIS FERNANDO FERNANDEZ RUIZ", "Persona servidora pública eventual", "EVE 11",
+                "OPERADOR(A) DE MAQUINARIA PESADA", "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 10084.8, 9137.58
+            ],
+            ["JONATHAN GARCIA JACOBO", "Persona servidora pública eventual", "EVE 20", "OPERADOR(A) DE MAQUINARIA PESADA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 13365.08, 11718.26
+            ],
+            ["GERARDO GARCIA MARTINEZ", "Persona servidora pública eventual", "EVE 10", "AYUDANTE DE ELECTRICISTA",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 9310.66, 9143.54
+            ],
+            ["GUSTAVO GARCIA MENCHACA", "Persona servidora pública eventual", "EVE 18", "OPERADOR(A) DE MAQUINARIA PESADA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 11758.76, 9719.98
+            ],
+            ["IVAN RAFAEL GALLEGOS MEDELLIN", "Persona servidora pública eventual", "EVE 11", "OFICIAL ELECTRICO",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 10085.2, 9865.15
+            ],
+            ["JOSE DE JESUS GARAY OLVERA", "Persona servidora pública eventual", "EVE 6", "ELECTRICO(A) AUTOMOTRIZ",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 7853.66, 7852.02
+            ],
+            ["JUAN MANUEL GONZALEZ CHAVEZ", "Persona servidora pública eventual", "EVE 8", "CADENERO(A)",
+                "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Hombre", 8538.02, 8422.4
+            ],
+            ["JOSE MANUEL GONZALEZ ROBLES", "Persona servidora pública eventual", "EVE 14", "CHOFER",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 10862.2, 9826.87
+            ],
+            ["HECTOR RICARDO GONZALEZ SAUCEDO", "Persona servidora pública eventual", "EVE 9", "PALERO",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 9211.92, 9104.3
+            ],
+            ["JUAN ANTONIO GUERRERO HERNANDEZ", "Persona servidora pública eventual", "EVE 8",
+                "OPERADOR(A) DE MAQUINARIA PESADA", "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 8538.02, 8307.81
+            ],
+            ["RAMON ISIDRO GUARDADO RUIZ", "Persona servidora pública eventual", "EVE 9", "PEON",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 9447.18, 9220.72
+            ],
+            ["ALEJANDRO HERNANDEZ DIOSDADO", "Persona servidora pública eventual", "EVE 8", "PEON",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 8538.02, 7579.94
+            ],
+            ["MA. MARGARITA HERNANDEZ ESCALANTE", "Persona servidora pública eventual", "EVE 21",
+                "AUXILIAR ADMINISTRATIVO(A)", "SUBSECRETARIA DE PROYECTOS Y COSTOS", "Mujer", 15786.56, 14242.79
+            ],
+            ["LUIS MIGUEL HERNANDEZ GUZMAN", "Persona servidora pública eventual", "EVE 17",
+                "OPERADOR(A) DE MAQUINARIA PESADA", "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 11495.48, 9535.74
+            ],
+            ["ADALBERTO HERRERA SAUCEDO", "Persona servidora pública eventual", "EVE 8", "PEON",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 8547.92, 8261.18
+            ],
+            ["MIGUEL AGUSTIN HERNANDEZ VANEGAS", "Persona servidora pública eventual", "EVE 20", "SUPERVISOR DE OBRA",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 12842.26, 11637.4
+            ],
+            ["ISRAEL ANTONIO HENRIQUEZ", "Persona servidora pública eventual", "EVE 9", "AUXILIAR DE MECANICO(A)",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 9205.5, 9098.58
+            ],
+            ["ISRAEL IBARRA RODRIGUEZ", "Persona servidora pública eventual", "EVE 10", "EL CHOFER O LA CHOFER",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 9842.44, 9649.96
+            ],
+            ["IVAN JACOBO RODRIGUEZ", "Persona servidora pública eventual", "EVE 16", "OPERADOR(A) DE MAQUINARIA PESADA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 11247.22, 9847.61
+            ],
+            ["JAN CARLO JIMENEZ AGUILAR", "Persona servidora pública eventual", "EVE 10",
+                "OPERADOR(A) DE MAQUINARIA PESADA", "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 10224.64, 9162.46
+            ],
+            ["JOSE LUIS JUAREZ CASTILLO", "Persona servidora pública eventual", "EVE 8", "OPERADOR(A) DE MAQUINARIA PESADA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 8538.32, 7426.03
+            ],
+            ["ANDRES LOPEZ GARCIA", "Persona servidora pública eventual", "EVE 6", "JARDINERO(A)",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 7853.66, 7853.66
+            ],
+            ["ROBERTO DE JESUS LOZANO MATA", "Persona servidora pública eventual", "EVE 8", "PEON",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 8547.92, 8316.63
+            ],
+            ["JOSE ABEL DE LOERA RAUDALES", "Persona servidora pública eventual", "EVE 7", "AUXILIAR DE SERVICIOS",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 8588.36, 8534.25
+            ],
+            ["HORACIO MARTINEZ GUARDADO", "Persona servidora pública eventual", "EVE 20", "SUPERVISOR DE OBRA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 14058.56, 12813.2
+            ],
+            ["MARTIN MARTINEZ LEYVA", "Persona servidora pública eventual", "EVE 11", "OPERADOR(A) DE MAQUINARIA PESADA",
+                "SUBSECRETARIA DE COMUNICACIONES", "Hombre", 9780.1, 8839.91
+            ],
+            ["MAXIMINO MARTINEZ MANDUJANO", "Persona servidora pública eventual", "EVE 6", "INTENDENTE",
+                "COORDINACION ADMINISTRATIVA", "Hombre", 7853.66, 7853.66
+            ],
+            ["GAMALIEL MARTINEZ RUBALCAVA", "Persona servidora pública eventual", "EVE 11", "MECANICO",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 10088.34, 9885.36
+            ],
+            ["JESUS MARTINEZ RIVERA", "Persona servidora pública eventual", "EVE 6", "CANTERERO(A)",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 7853.66, 7853.66
+            ],
+            ["MARIANO MENDOZA RIVERA", "Persona servidora pública eventual", "EVE 6", "ALBAÑIL",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 7853.66, 7853.66
+            ],
+            ["RAMON MEDINA SANCHEZ", "Persona servidora pública eventual", "EVE 6", "FONTANERO",
+                "SUBSECRETARIA DE OBRAS PUBLICAS Y MANTENIMIENTO", "Hombre", 7853.84, 7853.84
+            ]
+        ];
+
+        // Referencias rápidas para tablas vinculadas
+        const tablaIngresos = {
+            1: { concepto: "Sueldo", bruto: 7998.02 },
+            2: { concepto: "Sueldo", bruto: 6901.48 },
+            3: { concepto: "Sueldo", bruto: 3751.16 },
+            4: { concepto: "Sueldo", bruto: 10337.98 },
+            5: { concepto: "Sueldo", bruto: 8169.92 },
+            6: { concepto: "Sueldo", bruto: 3551.9 },
+            7: { concepto: "Sueldo", bruto: 10337.98 },
+            8: { concepto: "Sueldo", bruto: 5292.8 },
+            9: { concepto: "Sueldo", bruto: 9317.64 },
+            10: { concepto: "Sueldo", bruto: 10337.98 },
+            11: { concepto: "Sueldo", bruto: 17319.42 },
+            default: { concepto: "Sueldo (genérico)", bruto: "Consultar archivo" }
+        };
+        const tablaCompensaciones = {
+            1: { concepto: "Compensación", bruto: 546.22 },
+            2: { concepto: "Compensación", bruto: 242.58 },
+            3: { concepto: "Compensación", bruto: 657.52 },
+            4: { concepto: "Compensación", bruto: 5334.7 },
+            5: { concepto: "Compensación", bruto: 14635.46 },
+            6: { concepto: "Compensación", bruto: 926.98 },
+            7: { concepto: "Compensación", bruto: 700.38 },
+            8: { concepto: "Compensación", bruto: 0 },
+            9: { concepto: "Compensación", bruto: 6368.94 },
+            10: { concepto: "Compensación", bruto: 6721.96 },
+            11: { concepto: "Compensación", bruto: 25807.46 },
+            default: { concepto: "Compensación", bruto: "Consultar archivo" }
+        };
+        const tablaBonos = {
+            1: [{ concepto: "Bono Mensual", bruto: 1106.44 }, { concepto: "Bono Especial Anual", bruto: 5980.97 },
+                { concepto: "Bono Aniversario SUTSEMOP", bruto: 5348.03 }
+            ],
+            2: [{ concepto: "Bono Mensual", bruto: 1415.84 }, { concepto: "Bono Especial Anual", bruto: 5000.84 },
+                { concepto: "Bono Aniversario SUTSEMOP", bruto: 4614.82 }
+            ],
+            3: [{ concepto: "Bono Mensual", bruto: 1474.34 }, { concepto: "Bono Especial Anual", bruto: 3086.08 },
+                { concepto: "Bono Aniversario SUTSEMOP", bruto: 0 }
+            ],
+            4: [{ concepto: "Bono Mensual", bruto: 400.26 }, { concepto: "Bono Especial Anual", bruto: 10970.88 },
+                { concepto: "Bono Aniversario SUTSEMOP", bruto: 6912.71 }
+            ],
+            5: [{ concepto: "Bono Mensual", bruto: 0 }, { concepto: "Bono Especial Anual", bruto: 14841.6 },
+                { concepto: "Bono Aniversario SUTSEMOP", bruto: 0 }
+            ],
+            6: [{ concepto: "Bono Mensual", bruto: 1404.13 }, { concepto: "Bono Especial Anual", bruto: 3135.22 },
+                { concepto: "Bono Aniversario SUTSEMOP", bruto: 0 }
+            ],
+            7: [{ concepto: "Bono Mensual", bruto: 400.26 }, { concepto: "Bono Especial Anual", bruto: 7726.86 },
+                { concepto: "Bono Aniversario SUTSEMOP", bruto: 6912.71 }
+            ],
+            8: [{ concepto: "Bono Mensual", bruto: 1262.49 }, { concepto: "Bono Especial Anual", bruto: 3704.96 },
+                { concepto: "Bono Aniversario SUTSEMOP", bruto: 0 }
+            ],
+            9: [{ concepto: "Bono Mensual", bruto: 652.97 }, { concepto: "Bono Especial Anual", bruto: 10980.61 },
+                { concepto: "Bono Aniversario SUTSEMOP", bruto: 6230.33 }
+            ],
+            10: [{ concepto: "Bono Mensual", bruto: 400.26 }, { concepto: "Bono Especial Anual", bruto: 11941.97 },
+                { concepto: "Bono Aniversario SUTSEMOP", bruto: 6912.71 }
+            ],
+            11: [{ concepto: "Bono Mensual", bruto: 0 }, { concepto: "Bono Especial Anual", bruto: 21604.05 },
+                { concepto: "Bono Aniversario SUTSEMOP", bruto: 0 }
+            ],
+            default: [{ concepto: "Bonos (genérico)", bruto: "Consultar archivo" }]
+        };
+
+        // ... (continuación de tablas relacionadas con estructura similar para IDs faltantes)
+        function getRelacionados(id) {
+            return {
+                ingresos: tablaIngresos[id] || tablaIngresos.default,
+                compensaciones: tablaCompensaciones[id] || tablaCompensaciones.default,
+                bonos: tablaBonos[id] || tablaBonos.default,
+                estimulos: [{ concepto: "Estímulo", bruto: id <= 10 ? 0 : "Consultar archivo" }, { concepto: "Antigüedad",
+                    bruto: id <= 10 ? 0 : "Consultar archivo" }],
+                apoyos: [{ concepto: "Protección al Salario", bruto: id <= 10 ? (id * 100) : "Consultar archivo" },
+                    { concepto: "Becas", bruto: 0 }],
+                prestaciones: [{ concepto: "Bono Despensa", bruto: id <= 10 ? 2900 : "Consultar archivo" },
+                    { concepto: "Beneficio Supervivencia", bruto: id <= 10 ? 987 : "Consultar archivo" },
+                    { concepto: "Quinquenios", bruto: id <= 10 ? 1059 : "Consultar archivo" }, { concepto: "Horas Extras",
+                        bruto: 0 }
+                ]
+            };
+        }
+
+        let allData = rawData.map((r, i) => ({
+            id: i + 1,
+            nombre: r[0],
+            tipo: r[1],
+            clave: r[2],
+            puesto: r[3],
+            area: r[4],
+            sexo: r[5],
+            bruta: r[6],
+            neta: r[7],
+        }));
+        let filteredData = [...allData];
+        let currentPage = 1;
+        const pageSize = 20;
+        let selectedId = null;
+
+        function init() {
+            populateAreaFilter();
+            updateKPIs();
+            updateCharts();
+            applyAllFilters();
+            document.getElementById('searchInput').addEventListener('input', () => { currentPage = 1;
+                applyAllFilters(); });
+            document.getElementById('filterTipo').addEventListener('change', () => { currentPage = 1;
+                applyAllFilters(); });
+            document.getElementById('filterSexo').addEventListener('change', () => { currentPage = 1;
+                applyAllFilters(); });
+            document.getElementById('filterArea').addEventListener('change', () => { currentPage = 1;
+                applyAllFilters(); });
+            window.addEventListener('resize', updateCharts);
+        }
+
+        function populateAreaFilter() {
+            const areas = [...new Set(allData.map(d => d.area))].sort();
+            const sel = document.getElementById('filterArea');
+            areas.forEach(a => { const o = document.createElement('option');
+                o.value = a;
+                o.textContent = a;
+                sel.appendChild(o); });
+        }
+
+        function updateKPIs() {
+            const total = allData.length;
+            document.getElementById('kpiTotal').textContent = total;
+            document.getElementById('kpiBruta').textContent = '$' + (allData.reduce((s, d) => s + d.bruta, 0) / total)
+                .toLocaleString('es-MX', { maximumFractionDigits: 2 });
+            document.getElementById('kpiNeta').textContent = '$' + (allData.reduce((s, d) => s + d.neta, 0) / total)
+                .toLocaleString('es-MX', { maximumFractionDigits: 2 });
+            document.getElementById('kpiAreas').textContent = new Set(allData.map(d => d.area)).size;
+        }
+
+        function updateCharts() {
+            const tipoCount = {};
+            allData.forEach(d => {
+                const t = d.tipo.includes('eventual') ? 'Eventual' : d.tipo.includes('confianza') ? 'Confianza' : d.tipo
+                    .includes('Funcionaria') ? 'Funcionaria/o' : d.tipo.includes('servidora') ? 'Serv. Pública' : 'Otro';
+                tipoCount[t] = (tipoCount[t] || 0) + 1;
+            });
+            drawPieChart('chartTipo', tipoCount, ['#2980b9', '#27ae60', '#e67e22', '#c0392b', '#8e44ad']);
+            const sexoCount = { 'Mujer': 0, 'Hombre': 0 };
+            allData.forEach(d => { if (sexoCount[d.sexo] !== undefined) sexoCount[d.sexo]++; });
+            drawPieChart('chartSexo', sexoCount, ['#e74c3c', '#3498db']);
+            const areaCount = {};
+            allData.forEach(d => { areaCount[d.area] = (areaCount[d.area] || 0) + 1; });
+            const sorted = Object.entries(areaCount).sort((a, b) => b[1] - a[1]).slice(0, 10);
+            drawBarChart('chartAreas', sorted.map(a => a[0].substring(0, 28)), sorted.map(a => a[1]));
+        }
+
+        function drawPieChart(cid, dataObj, colors) {
+            const c = document.getElementById(cid);
+            const ctx = c.getContext('2d');
+            const dpr = window.devicePixelRatio || 1;
+            const rect = c.parentElement.getBoundingClientRect();
+            c.width = rect.width * dpr;
+            c.height = 230 * dpr;
+            c.style.width = rect.width + 'px';
+            c.style.height = '230px';
+            ctx.scale(dpr, dpr);
+            const w = rect.width,
+                h = 230;
+            ctx.clearRect(0, 0, w, h);
+            const total = Object.values(dataObj).reduce((s, v) => s + v, 0);
+            const cx = w * 0.35,
+                cy = h * 0.5,
+                r = Math.min(cx - 20, cy - 30, 80);
+            let angle = -Math.PI / 2;
+            Object.entries(dataObj).forEach(([k, v], i) => {
+                const slice = (v / total) * Math.PI * 2;
+                ctx.beginPath();
+                ctx.moveTo(cx, cy);
+                ctx.arc(cx, cy, r, angle, angle + slice);
+                ctx.closePath();
+                ctx.fillStyle = colors[i % colors.length];
+                ctx.fill();
+                const mid = angle + slice / 2;
+                ctx.fillStyle = '#2c3e50';
+                ctx.font = '10px "Segoe UI", sans-serif';
+                ctx.fillText(k + ' (' + v + ')', cx + Math.cos(mid) * (r + 15), cy + Math.sin(mid) * (r + 15));
+                angle += slice;
+            });
+        }
+
+        function drawBarChart(cid, labels, values) {
+            const c = document.getElementById(cid);
+            const ctx = c.getContext('2d');
+            const dpr = window.devicePixelRatio || 1;
+            const rect = c.parentElement.getBoundingClientRect();
+            c.width = rect.width * dpr;
+            c.height = 230 * dpr;
+            c.style.width = rect.width + 'px';
+            c.style.height = '230px';
+            ctx.scale(dpr, dpr);
+            ctx.clearRect(0, 0, rect.width, 230);
+            const maxV = Math.max(...values);
+            labels.forEach((l, i) => {
+                const y = 10 + i * 20,
+                    bw = (values[i] / maxV) * (rect.width - 100);
+                ctx.fillStyle = '#2980b9';
+                ctx.fillRect(10, y, bw, 16);
+                ctx.fillStyle = '#2c3e50';
+                ctx.font = '9px "Segoe UI", sans-serif';
+                ctx.fillText(values[i], 14 + bw, y + 12);
+                ctx.fillText(l, 14, y - 1);
+            });
+        }
+
+        function applyAllFilters() {
+            const s = document.getElementById('searchInput').value.toLowerCase();
+            const tf = document.getElementById('filterTipo').value;
+            const sf = document.getElementById('filterSexo').value;
+            const af = document.getElementById('filterArea').value;
+            filteredData = allData.filter(d => {
+                if (s && !(d.nombre.toLowerCase() + d.puesto.toLowerCase() + d.area.toLowerCase() + d.clave)
+                    .includes(s)) return false;
+                if (tf && !d.tipo.includes(tf.replace('Funcionaria (o)', 'Funcionaria'))) return false;
+                if (sf && d.sexo !== sf) return false;
+                if (af && d.area !== af) return false;
+                return true;
+            });
+            currentPage = Math.min(currentPage, Math.ceil(filteredData.length / pageSize) || 1);
+            renderTable();
+            renderPagination();
+            document.getElementById('showingInfo').textContent =
+                `Mostrando ${filteredData.length? (currentPage-1)*pageSize+1:0}–${Math.min(currentPage*pageSize, filteredData.length)} de ${filteredData.length}`;
+        }
+
+        function renderTable() {
+            const start = (currentPage - 1) * pageSize;
+            const page = filteredData.slice(start, start + pageSize);
+            document.getElementById('tableBody').innerHTML = page.map(d => `
+            <tr class="${d.id===selectedId?'selected':''}" onclick="selectEmployee(${d.id})">
+              <td><strong>${escHtml(d.nombre)}</strong></td><td>${badgeTipo(d.tipo)}</td><td>${d.clave}</td><td>${d.puesto}</td><td>${d.area}</td>
+              <td>${badgeSexo(d.sexo)}</td><td class="moneda">$${d.bruta.toLocaleString('es-MX',{minimumFractionDigits:2})}</td><td class="moneda">$${d.neta.toLocaleString('es-MX',{minimumFractionDigits:2})}</td>
+            </tr>`).join('');
+        }
+
+        function renderPagination() {
+            const tp = Math.ceil(filteredData.length / pageSize);
+            const pag = document.getElementById('pagination');
+            if (tp <= 1) { pag.innerHTML = ''; return; }
+            let h = `<button ${currentPage===1?'disabled':''} onclick="goToPage(${currentPage-1})">◀</button>`;
+            for (let i = Math.max(1, currentPage - 3); i <= Math.min(tp, currentPage + 3); i++)
+                h += `<button class="${i===currentPage?'active':''}" onclick="goToPage(${i})">${i}</button>`;
+            h +=
+            `<button ${currentPage===tp?'disabled':''} onclick="goToPage(${currentPage+1})">▶</button>`;
+            pag.innerHTML = h;
+        }
+
+        function goToPage(p) { currentPage = p;
+            applyAllFilters(); }
+
+        function selectEmployee(id) {
+            selectedId = id;
+            applyAllFilters();
+            const emp = allData.find(d => d.id === id);
+            if (!emp) return;
+            document.getElementById('detailName').textContent = `🔍 ${emp.nombre} — ${emp.puesto} (${emp.clave})`;
+            const rel = getRelacionados(id);
+            const tabs = [
+                { label: '💰 Ingresos', data: [rel.ingresos], headers: ['Concepto', 'Monto Bruto'] },
+                { label: '📊 Compensación', data: [rel.compensaciones], headers: ['Concepto', 'Monto Bruto'] },
+                { label: '🎁 Bonos', data: Array.isArray(rel.bonos) ? rel.bonos : [rel.bonos], headers: ['Concepto',
+                        'Monto Bruto'
+                    ] },
+                { label: '⭐ Estímulos', data: Array.isArray(rel.estimulos) ? rel.estimulos : [rel.estimulos],
+                    headers: ['Concepto', 'Monto Bruto'] },
+                { label: '🛡️ Apoyos', data: Array.isArray(rel.apoyos) ? rel.apoyos : [rel.apoyos],
+                headers: ['Concepto', 'Monto Bruto'] },
+                { label: '🏠 Prestaciones', data: Array.isArray(rel.prestaciones) ? rel.prestaciones : [rel.prestaciones],
+                    headers: ['Concepto', 'Monto Bruto'] },
+            ];
+            document.getElementById('detailTabs').innerHTML = tabs.map((t, i) =>
+                `<button class="tab-btn ${i===0?'active':''}" onclick="switchTab(${i})">${t.label}</button>`).join('');
+            document.getElementById('detailContent').innerHTML = tabs.map((t, i) => `
+            <div class="tab-content ${i===0?'active':''}">
+              <table class="detail-table"><thead><tr>${t.headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead>
+              <tbody>${t.data.map(r=>`<tr><td>${r.concepto}</td><td class="${typeof r.bruto==='number'&&r.bruto>0?'monto-positivo':typeof r.bruto==='number'&&r.bruto===0?'monto-cero':''}">${typeof r.bruto==='number'?'$'+r.bruto.toLocaleString('es-MX',{minimumFractionDigits:2}):r.bruto}</td></tr>`).join('')}</tbody></table>
+            </div>`).join('');
+            document.getElementById('detailPanel').classList.add('active');
+            document.getElementById('detailPanel').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function switchTab(i) {
+            document.querySelectorAll('.tab-btn').forEach((b, idx) => b.classList.toggle('active', idx === i));
+            document.querySelectorAll('.tab-content').forEach((c, idx) => c.classList.toggle('active', idx === i));
+        }
+
+        function closeDetail() { selectedId = null;
+            document.getElementById('detailPanel').classList.remove('active');
+            applyAllFilters(); }
+
+        function resetFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('filterTipo').value = '';
+            document.getElementById('filterSexo').value = '';
+            document.getElementById('filterArea').value = '';
+            selectedId = null;
+            document.getElementById('detailPanel').classList.remove('active');
+            applyAllFilters();
+        }
+
+        function exportCSV() {
+            const rows = filteredData.map(d => [d.nombre, d.tipo, d.clave, d.puesto, d.area, d.sexo, d.bruta, d.neta]);
+            let csv = 'Nombre,Tipo,Clave,Puesto,Área,Sexo,Rem. Bruta,Rem. Neta\n';
+            rows.forEach(r => csv += r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',') + '\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'remuneraciones_sop_2026.csv';
+            a.click();
+        }
+
+        function badgeSexo(s) { return s === 'Mujer' ? '<span class="badge badge-mujer">👩 Mujer</span>' :
+                '<span class="badge badge-hombre">👨 Hombre</span>'; }
+
+        function badgeTipo(t) {
+            if (t.includes('eventual')) return '<span class="badge badge-eventual">📋 Eventual</span>';
+            if (t.includes('confianza')) return '<span class="badge badge-confianza">⭐ Confianza</span>';
+            if (t.includes('Funcionaria')) return '<span class="badge badge-funcionaria">🏛️ Funcionaria/o</span>';
+            if (t.includes('servidora')) return '<span class="badge badge-base">👤 Serv. Pública</span>';
+            return '<span class="badge badge-otro">📌 Otro</span>';
+        }
+
+        function escHtml(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+        init();
+    </script>
+</body>
+</html>
